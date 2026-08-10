@@ -40,11 +40,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               NeverSkip
             </Link>
             <nav className="flex items-center gap-6 text-[14px] font-medium text-[#3a3a3c]">
-              <Link href="/#features" className="hover:text-black transition-colors">Features</Link>
-              <Link href="/#how-it-works" className="hover:text-black transition-colors">How it works</Link>
+              <Link href="/#features" className="hidden sm:inline hover:text-black transition-colors">Features</Link>
+              <Link href="/#how-it-works" className="hidden sm:inline hover:text-black transition-colors">How it works</Link>
               <Link
                 href="/#get-app"
-                className="bg-[var(--brand)] text-white px-4 py-2 rounded-full hover:bg-[var(--brand-dark)] transition-all hover:scale-105"
+                className="bg-[var(--brand)] text-white px-3.5 sm:px-4 py-2 rounded-full hover:bg-[var(--brand-dark)] transition-all hover:scale-105 whitespace-nowrap"
               >
                 Get the app
               </Link>
