@@ -87,18 +87,6 @@ export default function Home() {
           circle of friends, and check in daily — the least consistent person
           owes the group.
         </p>
-        <div
-          id="get-app"
-          className="animate-fade-in-up relative mt-8 sm:mt-9 flex flex-col sm:flex-row gap-3"
-          style={{ animationDelay: "280ms" }}
-        >
-          <a
-            href="#"
-            className="bg-[var(--brand)] text-white px-7 py-3.5 rounded-full font-semibold text-[15px] hover:bg-[var(--brand-dark)] transition-all hover:scale-105"
-          >
-            Notify me on launch
-          </a>
-        </div>
       </section>
 
       <section className="py-16 sm:py-24 border-t border-black/5">
@@ -186,15 +174,9 @@ export default function Home() {
           <h2 className="text-[26px] sm:text-[34px] font-bold tracking-tight text-white mb-4">
             Your circle is waiting.
           </h2>
-          <p className="text-[15.5px] sm:text-[16px] text-white/85 mb-8">
-            Be the first to know when NeverSkip launches on the App Store.
+          <p className="text-[15.5px] sm:text-[16px] text-white/85">
+            NeverSkip is launching soon on the App Store.
           </p>
-          <a
-            href="#"
-            className="inline-block bg-white text-[var(--brand)] px-7 py-3.5 rounded-full font-semibold text-[15px] hover:bg-white/90 transition-all hover:scale-105"
-          >
-            Notify me on launch
-          </a>
         </div>
       </section>
     </div>
