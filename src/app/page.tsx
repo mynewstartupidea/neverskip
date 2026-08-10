@@ -34,22 +34,37 @@ const STEPS = [
 export default function Home() {
   return (
     <div className="flex flex-col">
-      <section className="max-w-5xl mx-auto px-6 pt-20 pb-24 text-center flex flex-col items-center">
-        <p className="text-[13px] font-semibold text-[#007aff] mb-3 tracking-wide uppercase">
+      <section className="relative max-w-5xl mx-auto px-6 pt-20 pb-24 text-center flex flex-col items-center overflow-hidden">
+        <div
+          aria-hidden
+          className="animate-drift pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[560px] h-[560px] rounded-full opacity-30 blur-3xl"
+          style={{ background: "radial-gradient(circle, var(--brand-light), var(--brand) 60%, transparent 70%)" }}
+        />
+        <p className="animate-fade-in-up relative text-[13px] font-semibold text-[var(--brand)] mb-3 tracking-wide uppercase">
           Coming soon to iOS
         </p>
-        <h1 className="text-[40px] sm:text-[56px] font-bold tracking-tight leading-[1.05] max-w-3xl">
+        <h1
+          className="animate-fade-in-up relative text-[40px] sm:text-[56px] font-bold tracking-tight leading-[1.05] max-w-3xl"
+          style={{ animationDelay: "80ms" }}
+        >
           Never skip a workout again.
         </h1>
-        <p className="mt-6 text-[17px] sm:text-[19px] text-[#6b6b70] max-w-xl leading-relaxed">
+        <p
+          className="animate-fade-in-up relative mt-6 text-[17px] sm:text-[19px] text-[#6b6b70] max-w-xl leading-relaxed"
+          style={{ animationDelay: "160ms" }}
+        >
           NeverSkip is a gym accountability app. Set your training days, join a
           circle of friends, and check in daily — the least consistent person
           owes the group.
         </p>
-        <div id="get-app" className="mt-9 flex flex-col sm:flex-row gap-3">
+        <div
+          id="get-app"
+          className="animate-fade-in-up relative mt-9 flex flex-col sm:flex-row gap-3"
+          style={{ animationDelay: "240ms" }}
+        >
           <a
             href="#"
-            className="bg-[#007aff] text-white px-7 py-3.5 rounded-full font-semibold text-[15px] hover:bg-[#0066d6] transition-colors"
+            className="bg-[var(--brand)] text-white px-7 py-3.5 rounded-full font-semibold text-[15px] hover:bg-[var(--brand-dark)] transition-all hover:scale-105"
           >
             Notify me on launch
           </a>
@@ -62,9 +77,16 @@ export default function Home() {
             Built to keep you honest
           </h2>
           <div className="grid sm:grid-cols-3 gap-6">
-            {FEATURES.map((f) => (
-              <div key={f.title} className="bg-white rounded-3xl p-8 border border-black/5">
-                <div className="w-10 h-10 rounded-xl bg-[#007aff]/10 mb-5" />
+            {FEATURES.map((f, i) => (
+              <div
+                key={f.title}
+                className="animate-fade-in-up bg-white rounded-3xl p-8 border border-black/5 transition-transform hover:-translate-y-1"
+                style={{ animationDelay: `${i * 100}ms` }}
+              >
+                <div
+                  className="w-10 h-10 rounded-xl mb-5"
+                  style={{ background: "linear-gradient(135deg, var(--brand-light), var(--brand))" }}
+                />
                 <h3 className="text-[18px] font-semibold mb-2">{f.title}</h3>
                 <p className="text-[14.5px] text-[#6b6b70] leading-relaxed">{f.desc}</p>
               </div>
@@ -79,9 +101,13 @@ export default function Home() {
             How it works
           </h2>
           <div className="flex flex-col gap-10">
-            {STEPS.map((s) => (
-              <div key={s.n} className="flex gap-5 items-start">
-                <div className="w-10 h-10 shrink-0 rounded-full bg-[#007aff] text-white font-bold flex items-center justify-center text-[15px]">
+            {STEPS.map((s, i) => (
+              <div
+                key={s.n}
+                className="animate-fade-in-up flex gap-5 items-start"
+                style={{ animationDelay: `${i * 120}ms` }}
+              >
+                <div className="w-10 h-10 shrink-0 rounded-full bg-[var(--brand)] text-white font-bold flex items-center justify-center text-[15px]">
                   {s.n}
                 </div>
                 <div>
@@ -94,8 +120,15 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-[#007aff] py-20">
-        <div className="max-w-3xl mx-auto px-6 text-center">
+      <section
+        className="relative py-20 overflow-hidden"
+        style={{ background: "linear-gradient(135deg, var(--brand), var(--brand-dark))" }}
+      >
+        <div
+          aria-hidden
+          className="animate-drift pointer-events-none absolute -bottom-32 -right-16 w-[420px] h-[420px] rounded-full opacity-25 blur-3xl bg-[var(--brand-light)]"
+        />
+        <div className="relative max-w-3xl mx-auto px-6 text-center">
           <h2 className="text-[28px] sm:text-[34px] font-bold tracking-tight text-white mb-4">
             Your circle is waiting.
           </h2>
@@ -104,7 +137,7 @@ export default function Home() {
           </p>
           <a
             href="#"
-            className="inline-block bg-white text-[#007aff] px-7 py-3.5 rounded-full font-semibold text-[15px] hover:bg-white/90 transition-colors"
+            className="inline-block bg-white text-[var(--brand)] px-7 py-3.5 rounded-full font-semibold text-[15px] hover:bg-white/90 transition-all hover:scale-105"
           >
             Notify me on launch
           </a>
