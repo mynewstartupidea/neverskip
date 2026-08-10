@@ -76,10 +76,27 @@ export default function Settings() {
   const [editingName, setEditingName] = useState(false);
   const [nameDraft, setNameDraft] = useState(me.name === "You" ? "" : me.name);
   const [pickingPhoto, setPickingPhoto] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   async function handleSignOut() {
     await supabase.auth.signOut();
     window.location.reload();
+  }
+
+  async function handleDeleteAccount() {
+    setDeleting(true);
+    setDeleteError(null);
+    try {
+      const { error } = await supabase.rpc("delete_user");
+      if (error) throw error;
+      localStorage.clear();
+      window.location.reload();
+    } catch (e: unknown) {
+      setDeleteError(e instanceof Error ? e.message : "Something went wrong. Please try again.");
+      setDeleting(false);
+    }
   }
 
   async function compressPhoto(dataUrl: string): Promise<string> {
@@ -571,7 +588,41 @@ export default function Settings() {
               onClick={handleSignOut}
               danger
             />
+            <IconRow
+              icon="🗑️" bg="bg-[#3a3a3c]"
+              label="Delete Account"
+              onClick={() => { setConfirmDelete(true); setDeleteError(null); }}
+              danger
+            />
           </div>
+
+          {confirmDelete && (
+            <div className="mt-2 bg-[#1c1c1e] rounded-3xl p-4 animate-fade-in">
+              <p className="text-[15px] font-black text-white mb-1">Delete your account?</p>
+              <p className="text-[13px] text-white/40 mb-4 leading-relaxed">
+                This permanently deletes your profile, all check-ins, streak history, and circle membership. This cannot be undone.
+              </p>
+              {deleteError && (
+                <p className="text-[12px] text-[#ff3b30] mb-3">{deleteError}</p>
+              )}
+              <div className="flex gap-2">
+                <button
+                  disabled={deleting}
+                  onClick={() => { setConfirmDelete(false); setDeleteError(null); }}
+                  className="flex-1 bg-[#2c2c2e] text-white rounded-2xl py-3 text-[14px] font-bold disabled:opacity-40"
+                >
+                  Cancel
+                </button>
+                <button
+                  disabled={deleting}
+                  onClick={handleDeleteAccount}
+                  className="flex-1 bg-[#ff3b30] text-white rounded-2xl py-3 text-[14px] font-black disabled:opacity-40"
+                >
+                  {deleting ? "Deleting…" : "Delete Account"}
+                </button>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* ── FOOTER ── */}
