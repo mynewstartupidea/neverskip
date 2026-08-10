@@ -1,69 +1,115 @@
-import Image from "next/image";
+const FEATURES = [
+  {
+    title: "Daily check-ins",
+    desc: "Log your workout the moment you're done. Your check-in window opens right around your usual gym time.",
+  },
+  {
+    title: "Circles",
+    desc: "Team up with 3–5 friends. Everyone sees who showed up and who didn't — every single day.",
+  },
+  {
+    title: "Real stakes",
+    desc: "The least consistent person each week owes the group something. You pick the stakes when you create your circle.",
+  },
+];
+
+const STEPS = [
+  {
+    n: "1",
+    title: "Set your schedule",
+    desc: "Pick your gym time and how many days a week you're committing to.",
+  },
+  {
+    n: "2",
+    title: "Join or start a circle",
+    desc: "Bring 3–5 friends in, or join one that's already running.",
+  },
+  {
+    n: "3",
+    title: "Show up, every time",
+    desc: "Check in after every session. Miss too many, and you're buying next round.",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="flex flex-col">
+      <section className="max-w-5xl mx-auto px-6 pt-20 pb-24 text-center flex flex-col items-center">
+        <p className="text-[13px] font-semibold text-[#007aff] mb-3 tracking-wide uppercase">
+          Coming soon to iOS
+        </p>
+        <h1 className="text-[40px] sm:text-[56px] font-bold tracking-tight leading-[1.05] max-w-3xl">
+          Never skip a workout again.
+        </h1>
+        <p className="mt-6 text-[17px] sm:text-[19px] text-[#6b6b70] max-w-xl leading-relaxed">
+          NeverSkip is a gym accountability app. Set your training days, join a
+          circle of friends, and check in daily — the least consistent person
+          owes the group.
+        </p>
+        <div id="get-app" className="mt-9 flex flex-col sm:flex-row gap-3">
+          <a
+            href="#"
+            className="bg-[#007aff] text-white px-7 py-3.5 rounded-full font-semibold text-[15px] hover:bg-[#0066d6] transition-colors"
+          >
+            Notify me on launch
+          </a>
+        </div>
+      </section>
+
+      <section id="features" className="bg-[#f7f7f9] py-24">
+        <div className="max-w-5xl mx-auto px-6">
+          <h2 className="text-[28px] sm:text-[34px] font-bold tracking-tight text-center mb-14">
+            Built to keep you honest
+          </h2>
+          <div className="grid sm:grid-cols-3 gap-6">
+            {FEATURES.map((f) => (
+              <div key={f.title} className="bg-white rounded-3xl p-8 border border-black/5">
+                <div className="w-10 h-10 rounded-xl bg-[#007aff]/10 mb-5" />
+                <h3 className="text-[18px] font-semibold mb-2">{f.title}</h3>
+                <p className="text-[14.5px] text-[#6b6b70] leading-relaxed">{f.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="how-it-works" className="py-24">
+        <div className="max-w-3xl mx-auto px-6">
+          <h2 className="text-[28px] sm:text-[34px] font-bold tracking-tight text-center mb-14">
+            How it works
+          </h2>
+          <div className="flex flex-col gap-10">
+            {STEPS.map((s) => (
+              <div key={s.n} className="flex gap-5 items-start">
+                <div className="w-10 h-10 shrink-0 rounded-full bg-[#007aff] text-white font-bold flex items-center justify-center text-[15px]">
+                  {s.n}
+                </div>
+                <div>
+                  <h3 className="text-[17px] font-semibold mb-1">{s.title}</h3>
+                  <p className="text-[14.5px] text-[#6b6b70] leading-relaxed">{s.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#007aff] py-20">
+        <div className="max-w-3xl mx-auto px-6 text-center">
+          <h2 className="text-[28px] sm:text-[34px] font-bold tracking-tight text-white mb-4">
+            Your circle is waiting.
+          </h2>
+          <p className="text-[16px] text-white/85 mb-8">
+            Be the first to know when NeverSkip launches on the App Store.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
           <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#"
+            className="inline-block bg-white text-[#007aff] px-7 py-3.5 rounded-full font-semibold text-[15px] hover:bg-white/90 transition-colors"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
+            Notify me on launch
           </a>
         </div>
-      </main>
+      </section>
     </div>
   );
 }
