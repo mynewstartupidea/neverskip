@@ -32,12 +32,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col bg-white text-[#1c1c1e]">
         <header className="border-b border-black/5 sticky top-0 bg-white/80 backdrop-blur z-50">
-          <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-            <Link href="/" className="font-bold text-[17px] tracking-tight flex items-center gap-2 group">
-              <span className="relative w-7 h-7 rounded-lg overflow-hidden inline-block animate-glow transition-transform group-hover:scale-110">
-                <Image src="/logo.png" alt="NeverSkip" fill sizes="28px" className="object-cover" priority />
+          <div className="max-w-5xl mx-auto px-5 sm:px-6 h-20 flex items-center justify-between">
+            <Link href="/" aria-label="NeverSkip" className="group shrink-0">
+              <span className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-[13px] overflow-hidden inline-block animate-glow transition-transform group-hover:scale-110">
+                <Image src="/logo.png" alt="NeverSkip" fill sizes="48px" className="object-cover" priority />
               </span>
-              NeverSkip
             </Link>
             <nav className="flex items-center gap-6 text-[14px] font-medium text-[#3a3a3c]">
               <Link href="/#features" className="hidden sm:inline hover:text-black transition-colors">Features</Link>
