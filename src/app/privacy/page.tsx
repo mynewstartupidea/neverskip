@@ -157,9 +157,10 @@ export default function Privacy() {
               data within the app
             </li>
             <li>
-              <span className="font-semibold text-black">Deletion:</span> You can delete your
-              account and all associated data by contacting us at{" "}
-              <a href={`mailto:${EMAIL}`} className="text-[var(--brand)] font-medium">{EMAIL}</a>
+              <span className="font-semibold text-black">Deletion:</span> You can permanently
+              delete your account and all associated data at any time from{" "}
+              <span className="italic">Settings → Account → Delete Account</span> inside the app.
+              This is immediate and cannot be undone.
             </li>
             <li>
               <span className="font-semibold text-black">Export:</span> Contact us to request a
@@ -175,9 +176,9 @@ export default function Privacy() {
         <section>
           <h2 className="text-[19px] font-semibold text-black mb-2">7. Data retention</h2>
           <p>
-            We keep your data for as long as your account is active. If you delete your account,
-            we will remove your personal data within 30 days. Aggregated, anonymous usage
-            statistics may be retained longer.
+            We keep your data for as long as your account is active. Deleting your account
+            immediately and permanently removes your personal data from our systems. Aggregated,
+            anonymous usage statistics may be retained longer.
           </p>
         </section>
 
