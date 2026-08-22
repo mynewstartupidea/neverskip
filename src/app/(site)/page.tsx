@@ -1,5 +1,5 @@
 import Image from "next/image";
-import AppGlimpse from "../components/AppGlimpse";
+import AppGlimpse from "@/components/AppGlimpse";
 
 const FEATURES = [
   {

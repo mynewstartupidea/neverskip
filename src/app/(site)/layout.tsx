@@ -1,0 +1,34 @@
+import Image from "next/image";
+import Link from "next/link";
+
+export default function SiteLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="min-h-full flex flex-col bg-white text-[#1c1c1e]">
+      <header className="border-b border-black/5 sticky top-0 bg-white/80 backdrop-blur z-50">
+        <div className="max-w-5xl mx-auto px-5 sm:px-6 h-20 flex items-center justify-between">
+          <Link href="/" aria-label="NeverSkip" className="group shrink-0">
+            <span className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-[13px] overflow-hidden inline-block animate-glow transition-transform group-hover:scale-110">
+              <Image src="/logo.png" alt="NeverSkip" fill sizes="48px" className="object-cover" priority />
+            </span>
+          </Link>
+          <nav className="hidden sm:flex items-center gap-6 text-[14px] font-medium text-[#3a3a3c]">
+            <Link href="/#features" className="hover:text-black transition-colors">Features</Link>
+            <Link href="/#how-it-works" className="hover:text-black transition-colors">How it works</Link>
+          </nav>
+        </div>
+      </header>
+
+      <main className="flex-1">{children}</main>
+
+      <footer className="border-t border-black/5">
+        <div className="max-w-5xl mx-auto px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-[#6b6b70]">
+          <p>© {new Date().getFullYear()} NeverSkip. All rights reserved.</p>
+          <div className="flex items-center gap-5">
+            <Link href="/privacy" className="hover:text-black transition-colors">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-black transition-colors">Terms of Service</Link>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
