@@ -7,502 +7,561 @@
 <meta name="description" content="Form a circle, set real stakes, and make sure nobody skips.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,700;0,900;1,700;1,900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,900;1,900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#06060a;--bg2:#0d0b06;--surf:#14100a;
-  --bdr:rgba(255,150,0,.12);--fg:#f5ece0;--fgm:rgba(245,236,224,.5);--fgd:rgba(245,236,224,.22);
-  --o:#ff8c00;--og:#ff6200;--oy:#ffb84d;
-  --glow:rgba(255,140,0,.2);--glow2:rgba(255,98,0,.13);
-  --fd:'Barlow Condensed',sans-serif;--fb:'DM Sans',system-ui,sans-serif;
+  --bg:#070608;--bg2:#0e0b07;--surf:#171108;
+  --o:#ff8c00;--og:#ff5f00;--oy:#ffbe4d;
+  --fg:#f6ece0;--fgm:rgba(246,236,224,.5);--fgd:rgba(246,236,224,.22);
+  --bdr:rgba(255,140,0,.12);
+  --fd:'Barlow Condensed',sans-serif;--fb:'DM Sans',sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
 body{background:var(--bg);color:var(--fg);font-family:var(--fb);overflow-x:hidden;}
-body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px;opacity:.032;pointer-events:none;z-index:9999;}
+
+/* GRAIN */
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9000;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:200px;}
 
 /* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;gap:14px;padding:0 max(32px,env(safe-area-inset-left,0px));padding-top:env(safe-area-inset-top,0px);height:calc(62px + env(safe-area-inset-top,0px));background:rgba(6,6,10,.88);backdrop-filter:blur(22px);border-bottom:1px solid var(--bdr);}
-.nav-logo{display:flex;align-items:center;gap:9px;text-decoration:none;}
-.nav-logo img{width:30px;height:30px;border-radius:7px;}
-.nav-logo-text{font-family:var(--fd);font-weight:900;font-size:18px;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(90deg,var(--o),var(--oy));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.nav-links{display:flex;gap:24px;margin-left:24px;}
-.nav-links a{font-size:12px;letter-spacing:.06em;color:var(--fgm);text-decoration:none;transition:color .2s;}
-.nav-links a:hover{color:var(--fg);}
-.nav-cta{margin-left:auto;background:linear-gradient(135deg,var(--og),var(--o));color:#fff;border:none;padding:9px 20px;border-radius:7px;font-size:12px;font-weight:700;text-decoration:none;box-shadow:0 0 20px rgba(255,140,0,.28);transition:opacity .2s,box-shadow .2s;white-space:nowrap;}
-.nav-cta:hover{opacity:.86;box-shadow:0 0 36px rgba(255,140,0,.45);}
+.nav{position:fixed;top:0;inset-inline:0;z-index:800;
+  display:flex;align-items:center;gap:12px;
+  padding:0 20px;padding-top:env(safe-area-inset-top,0px);
+  height:calc(56px + env(safe-area-inset-top,0px));
+  background:rgba(7,6,8,.9);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--bdr);}
+.nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none;flex:1;}
+.nav-logo img{width:28px;height:28px;border-radius:7px;}
+.nav-logo-txt{font-family:var(--fd);font-weight:900;font-size:17px;letter-spacing:.06em;text-transform:uppercase;
+  background:linear-gradient(90deg,var(--o),var(--oy));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-btn{background:linear-gradient(135deg,var(--og),var(--o));color:#fff;border:none;
+  padding:9px 18px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;
+  box-shadow:0 0 20px rgba(255,140,0,.3);white-space:nowrap;transition:opacity .2s;}
+.nav-btn:hover{opacity:.85;}
 
-/* =================== HERO =================== */
-.hero{min-height:100svh;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0;padding:calc(72px + env(safe-area-inset-top,0px)) max(32px,env(safe-area-inset-left,0px)) 48px;overflow:hidden;}
-.blob{position:absolute;border-radius:50%;filter:blur(100px);pointer-events:none;animation:drift 16s ease-in-out infinite alternate;}
-.b1{width:800px;height:800px;top:-250px;right:-200px;background:radial-gradient(circle,var(--glow),transparent 65%);}
-.b2{width:500px;height:500px;bottom:-150px;left:-100px;background:radial-gradient(circle,var(--glow2),transparent 65%);animation-delay:-7s;}
-.b3{width:280px;height:280px;top:30%;left:45%;background:radial-gradient(circle,rgba(255,184,77,.07),transparent 70%);animation-delay:-3s;}
-@keyframes drift{0%{transform:translate(0,0) scale(1);}100%{transform:translate(24px,-30px) scale(1.09);}}
+/* SHAME TICKER */
+.ticker-wrap{background:rgba(255,140,0,.08);border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr);
+  padding:10px 0;overflow:hidden;white-space:nowrap;
+  margin-top:calc(56px + env(safe-area-inset-top,0px));}
+.ticker-inner{display:inline-flex;gap:48px;animation:tick 28s linear infinite;}
+.ticker-inner:hover{animation-play-state:paused;}
+.ti{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:500;color:var(--fgm);}
+.ti .dot{width:6px;height:6px;border-radius:50%;background:var(--o);flex-shrink:0;}
+.ti.bad .dot{background:#555;}
+.ti.bad{color:var(--fgd);}
+@keyframes tick{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
 
-.hero-left{position:relative;z-index:2;padding-right:40px;}
-.hero-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:20px;opacity:0;animation:su .5s .05s ease forwards;}
-.hero-eyebrow img{width:44px;height:44px;border-radius:11px;box-shadow:0 0 28px rgba(255,140,0,.5);}
-.hero-eyebrow span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--o);font-weight:600;}
-.hero-h{font-family:var(--fd);font-weight:900;font-style:italic;font-size:clamp(72px,10vw,148px);line-height:.82;text-transform:uppercase;margin-bottom:0;opacity:0;animation:su .7s .18s ease forwards;}
-.hero-h .stroke{display:block;-webkit-text-stroke:2.5px var(--o);color:transparent;}
-.hero-tag{font-family:var(--fd);font-weight:700;font-style:italic;font-size:clamp(18px,2.6vw,30px);color:var(--fgm);line-height:1.1;margin-top:16px;opacity:0;animation:su .7s .34s ease forwards;}
-.hero-desc{font-size:15px;color:var(--fgm);line-height:1.72;max-width:420px;margin-top:14px;opacity:0;animation:su .7s .48s ease forwards;}
-.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;opacity:0;animation:su .7s .62s ease forwards;}
-@keyframes su{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+/* ===================== HERO ===================== */
+.hero{min-height:100svh;position:relative;display:flex;flex-direction:column;
+  justify-content:center;padding:60px 24px 56px;overflow:hidden;}
+.hero-glow1{position:absolute;width:600px;height:600px;border-radius:50%;filter:blur(110px);
+  top:-150px;right:-180px;background:radial-gradient(circle,rgba(255,140,0,.2),transparent 65%);
+  animation:drift 14s ease-in-out infinite alternate;pointer-events:none;}
+.hero-glow2{position:absolute;width:400px;height:400px;border-radius:50%;filter:blur(100px);
+  bottom:-100px;left:-100px;background:radial-gradient(circle,rgba(255,95,0,.14),transparent 65%);
+  animation:drift 18s ease-in-out infinite alternate-reverse;pointer-events:none;}
+@keyframes drift{0%{transform:translate(0,0);}100%{transform:translate(30px,-40px);}}
 
-.btn-fire{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,var(--og),var(--o),var(--oy));color:#fff;border:none;padding:14px 28px;border-radius:10px;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 0 40px rgba(255,140,0,.35);transition:transform .2s,box-shadow .2s;}
-.btn-fire:hover{transform:scale(1.04);box-shadow:0 0 60px rgba(255,140,0,.55);}
-.btn-ghost{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--fgm);border:1px solid var(--bdr);padding:14px 22px;border-radius:10px;font-size:14px;text-decoration:none;transition:border-color .2s,color .2s;}
-.btn-ghost:hover{border-color:rgba(255,140,0,.35);color:var(--fg);}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,140,0,.1);border:1px solid rgba(255,140,0,.2);
+  border-radius:40px;padding:6px 14px;width:fit-content;margin-bottom:24px;
+  opacity:0;animation:up .5s .1s ease forwards;}
+.hero-badge img{width:22px;height:22px;border-radius:5px;}
+.hero-badge span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--o);font-weight:600;}
 
-/* ========= PHONE MOCKUP ========= */
-.hero-right{position:relative;z-index:2;display:flex;justify-content:center;align-items:center;min-height:580px;}
-.phone-wrap{position:relative;animation:float 6s ease-in-out infinite;}
-@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-16px);}}
+.hero-h{font-family:var(--fd);font-weight:900;font-style:italic;line-height:.82;
+  font-size:clamp(88px,22vw,160px);text-transform:uppercase;
+  opacity:0;animation:up .7s .22s ease forwards;}
+.hero-h .line2{display:block;-webkit-text-stroke:2.5px var(--o);color:transparent;}
 
-.phone{width:240px;height:490px;border-radius:40px;background:linear-gradient(160deg,#1a1208,#120e06);border:1.5px solid rgba(255,140,0,.2);box-shadow:0 32px 100px rgba(0,0,0,.7),0 0 60px rgba(255,140,0,.12),inset 0 1px 0 rgba(255,180,60,.12);position:relative;overflow:hidden;}
-.phone-notch{width:72px;height:22px;border-radius:0 0 14px 14px;background:#06060a;margin:0 auto;position:relative;z-index:3;}
-.phone-screen{padding:10px 14px 16px;height:calc(100% - 22px);overflow:hidden;display:flex;flex-direction:column;gap:9px;}
+.hero-rule{width:40px;height:3px;background:linear-gradient(90deg,var(--o),transparent);
+  border-radius:2px;margin:20px 0;opacity:0;animation:up .5s .36s ease forwards;}
 
-/* app header inside phone */
-.app-nav{display:flex;align-items:center;justify-content:space-between;}
-.app-brand{font-family:var(--fd);font-weight:900;font-size:15px;letter-spacing:.06em;background:linear-gradient(90deg,var(--o),var(--oy));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.app-streak-chip{background:rgba(255,140,0,.15);border:1px solid rgba(255,140,0,.3);border-radius:20px;padding:3px 10px;font-size:10px;font-weight:700;color:var(--o);}
+.hero-sub{font-size:clamp(15px,4vw,20px);color:var(--fgm);line-height:1.6;
+  max-width:460px;margin-bottom:32px;
+  opacity:0;animation:up .7s .46s ease forwards;}
 
-/* circle visual inside phone */
-.circle-ring{position:relative;width:154px;height:154px;margin:0 auto;}
-.ring-bg{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,140,0,.12);}
-.ring-arc{position:absolute;inset:0;border-radius:50%;border:2px solid transparent;border-top-color:var(--o);border-right-color:var(--o);border-bottom-color:rgba(255,140,0,.2);transform:rotate(-30deg);box-shadow:0 0 14px rgba(255,140,0,.3);}
-.ring-center{position:absolute;inset:28px;border-radius:50%;background:linear-gradient(135deg,rgba(255,140,0,.1),rgba(255,98,0,.06));border:1px solid rgba(255,140,0,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;}
-.ring-num{font-family:var(--fd);font-weight:900;font-style:italic;font-size:28px;line-height:1;background:linear-gradient(135deg,var(--o),var(--oy));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.ring-lbl{font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--fgd);margin-top:1px;}
+.hero-actions{display:flex;flex-direction:column;gap:12px;width:100%;max-width:360px;
+  opacity:0;animation:up .7s .6s ease forwards;}
+.btn-primary{display:flex;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(135deg,var(--og),var(--o),var(--oy));
+  color:#fff;border:none;padding:16px 28px;border-radius:12px;
+  font-size:15px;font-weight:700;text-decoration:none;
+  box-shadow:0 0 48px rgba(255,140,0,.4);transition:transform .2s,box-shadow .2s;}
+.btn-primary:hover{transform:scale(1.03);box-shadow:0 0 70px rgba(255,140,0,.55);}
+.btn-secondary{display:flex;align-items:center;justify-content:center;gap:8px;
+  background:transparent;color:var(--fgm);border:1px solid var(--bdr);
+  padding:15px 24px;border-radius:12px;font-size:15px;text-decoration:none;
+  transition:border-color .2s,color .2s;}
+.btn-secondary:hover{border-color:rgba(255,140,0,.35);color:var(--fg);}
 
-.member-av{position:absolute;width:34px;height:34px;border-radius:50%;border:2px solid var(--bg);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;}
-.av1{top:-4px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#ff8c00,#ff6200);}
-.av2{right:-4px;top:38%;transform:translateY(-50%);background:linear-gradient(135deg,#cc5500,#993300);}
-.av3{bottom:-4px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#994400,#cc5500);}
-.av4{left:-4px;top:38%;transform:translateY(-50%);background:linear-gradient(135deg,#ff7700,#ff5500);}
-.av-skip{opacity:.4;filter:grayscale(.6);}
-.av-skip::after{content:'💀';position:absolute;bottom:-4px;right:-4px;font-size:9px;}
+@keyframes up{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
 
-/* phone member list */
-.phone-members{display:flex;flex-direction:column;gap:5px;}
-.pm-row{display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:9px;background:rgba(255,255,255,.03);}
-.pm-av{width:24px;height:24px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#fff;}
-.pm-name{font-size:11px;font-weight:600;flex:1;}
-.pm-streak{font-size:9px;color:var(--fgd);}
-.pm-dot{width:7px;height:7px;border-radius:50%;}
-.dot-on{background:var(--o);box-shadow:0 0 6px rgba(255,140,0,.7);}
-.dot-off{background:rgba(255,255,255,.15);}
+/* ===================== SECTION BASE ===================== */
+.section{padding:72px 24px;max-width:900px;margin:0 auto;}
+.section.full{max-width:none;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));}
+.eye{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--o);font-weight:600;margin-bottom:10px;}
+.sh{font-family:var(--fd);font-weight:900;font-style:italic;
+  font-size:clamp(44px,11vw,88px);line-height:.87;text-transform:uppercase;margin-bottom:14px;}
+.ss{font-size:15px;color:var(--fgm);line-height:1.72;max-width:480px;margin-bottom:48px;}
 
-/* phone CTA */
-.phone-cta{margin-top:auto;background:linear-gradient(135deg,var(--og),var(--o));border:none;border-radius:10px;padding:11px;font-size:12px;font-weight:700;color:#fff;text-align:center;cursor:pointer;box-shadow:0 0 20px rgba(255,140,0,.3);}
+/* scroll reveal */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal.delay-1{transition-delay:.1s;}
+.reveal.delay-2{transition-delay:.2s;}
+.reveal.delay-3{transition-delay:.3s;}
+.reveal.delay-4{transition-delay:.4s;}
 
-/* FLOATING NOTIFICATION CARDS */
-.notif{position:absolute;background:rgba(20,16,10,.9);border:1px solid rgba(255,140,0,.2);border-radius:12px;padding:10px 14px;backdrop-filter:blur(12px);white-space:nowrap;box-shadow:0 8px 32px rgba(0,0,0,.5);}
-.notif-icon{font-size:14px;margin-right:6px;}
-.notif-text{font-size:11px;font-weight:600;color:var(--fg);}
-.notif-sub{font-size:10px;color:var(--fgm);margin-top:1px;}
+/* ===================== CIRCLE VISUAL ===================== */
+.circle-section{background:var(--bg2);border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr);padding:72px 24px;}
+.circle-section .inner{max-width:900px;margin:0 auto;}
+.circle-visual{display:flex;flex-direction:column;align-items:center;gap:32px;margin-top:40px;}
+.ring-wrap{position:relative;width:240px;height:240px;flex-shrink:0;}
+.ring-track{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(255,140,0,.1);}
+.ring-arc{position:absolute;inset:0;border-radius:50%;
+  border:2px solid transparent;border-top-color:var(--o);border-right-color:var(--o);
+  border-bottom-color:rgba(255,140,0,.2);
+  box-shadow:0 0 20px rgba(255,140,0,.2);
+  animation:spin 12s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.ring-center{position:absolute;inset:40px;border-radius:50%;
+  background:linear-gradient(135deg,rgba(255,140,0,.08),rgba(255,95,0,.04));
+  border:1px solid rgba(255,140,0,.1);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.ring-num{font-family:var(--fd);font-weight:900;font-style:italic;font-size:38px;line-height:1;
+  background:linear-gradient(135deg,var(--o),var(--oy));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.ring-lbl{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--fgd);margin-top:2px;}
+.rav{position:absolute;width:44px;height:44px;border-radius:50%;border:2.5px solid var(--bg2);
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;}
+.rav1{top:-2px;left:50%;transform:translateX(-50%);}
+.rav2{right:-2px;top:50%;transform:translateY(-50%);}
+.rav3{bottom:-2px;left:50%;transform:translateX(-50%);}
+.rav4{left:-2px;top:50%;transform:translateY(-50%);}
+.rav-skip{filter:grayscale(.7);opacity:.4;}
+.pulse-ring{position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--o);opacity:0;animation:pulse-r 2.4s ease-out infinite;}
+@keyframes pulse-r{0%{opacity:.5;transform:scale(1);}100%{opacity:0;transform:scale(1.15);}}
 
-.n1{top:5%;right:-18%;animation:nfloat1 5s ease-in-out infinite;}
-.n2{bottom:22%;left:-22%;animation:nfloat2 5.5s ease-in-out infinite;}
-.n3{top:48%;right:-24%;animation:nfloat3 6s ease-in-out infinite;}
-@keyframes nfloat1{0%,100%{transform:translateY(0) rotate(-2deg);}50%{transform:translateY(-10px) rotate(1deg);}}
-@keyframes nfloat2{0%,100%{transform:translateY(0) rotate(2deg);}50%{transform:translateY(-8px) rotate(-1deg);}}
-@keyframes nfloat3{0%,100%{transform:translateY(0) rotate(-1deg);}50%{transform:translateY(-12px) rotate(2deg);}}
+.circle-cards{display:flex;flex-direction:column;gap:10px;width:100%;}
+.c-card{background:var(--surf);border:1px solid var(--bdr);border-radius:14px;
+  display:flex;align-items:center;gap:12px;padding:14px 16px;
+  transition:border-color .2s;}
+.c-card:hover{border-color:rgba(255,140,0,.3);}
+.c-av{width:38px;height:38px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;}
+.c-av.skip{filter:grayscale(.6);opacity:.5;}
+.c-info{flex:1;}
+.c-name{font-size:14px;font-weight:600;}
+.c-streak{font-size:11px;color:var(--fgd);margin-top:2px;}
+.c-status{font-size:11px;font-weight:700;padding:4px 11px;border-radius:12px;}
+.s-on{background:rgba(255,140,0,.15);color:var(--o);}
+.s-off{background:rgba(255,255,255,.06);color:var(--fgd);}
 
-/* ========= STATS BAR ========= */
-.stats-bar{background:var(--bg2);border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr);padding:36px max(32px,env(safe-area-inset-left,0px));}
-.stats-inner{max-width:1100px;margin:0 auto;display:flex;gap:0;}
-.stat-item{flex:1;padding:0 32px;border-right:1px solid var(--bdr);text-align:center;}
-.stat-item:last-child{border-right:none;}
-.stat-num{font-family:var(--fd);font-weight:900;font-size:52px;line-height:1;background:linear-gradient(135deg,var(--og),var(--oy));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.stat-lbl{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--fgd);margin-top:4px;}
+/* ===================== STEPS ===================== */
+.steps-grid{display:flex;flex-direction:column;gap:14px;}
+.step{background:var(--surf);border:1px solid var(--bdr);border-radius:16px;
+  padding:26px;position:relative;overflow:hidden;transition:border-color .3s;}
+.step:hover{border-color:rgba(255,140,0,.3);}
+.step-bg{position:absolute;top:-20px;right:-10px;font-family:var(--fd);font-weight:900;font-style:italic;
+  font-size:100px;line-height:1;color:rgba(255,140,0,.06);pointer-events:none;user-select:none;}
+.step-icon{font-size:28px;margin-bottom:12px;}
+.step-title{font-family:var(--fd);font-weight:900;font-size:22px;margin-bottom:7px;}
+.step-desc{font-size:13px;color:var(--fgm);line-height:1.65;}
 
-/* ========= CIRCLE SECTION ========= */
-.circle-section{padding:88px max(32px,env(safe-area-inset-left,0px));background:var(--bg2);border-top:2px solid;border-image:linear-gradient(90deg,transparent,var(--o),transparent) 1;position:relative;overflow:hidden;}
-.section-inner{max-width:1100px;margin:0 auto;}
-.sec-eye{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--o);font-weight:600;margin-bottom:10px;}
-.sec-h{font-family:var(--fd);font-weight:900;font-style:italic;font-size:clamp(44px,6vw,82px);line-height:.87;text-transform:uppercase;margin-bottom:14px;text-wrap:balance;}
-.sec-sub{font-size:15px;color:var(--fgm);max-width:480px;line-height:1.72;margin-bottom:52px;}
+/* ===================== STAKES BIG ===================== */
+.stakes-section{background:var(--bg2);border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr);
+  padding:72px 24px;text-align:center;position:relative;overflow:hidden;}
+.stakes-section::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,140,0,.1),transparent 62%);pointer-events:none;}
+.stakes-big{font-family:var(--fd);font-weight:900;font-style:italic;
+  font-size:clamp(56px,16vw,130px);line-height:.84;text-transform:uppercase;margin-bottom:20px;position:relative;}
+.stakes-big .hl{display:block;-webkit-text-stroke:2.5px var(--o);color:transparent;}
+.stakes-sub{font-size:16px;color:var(--fgm);max-width:440px;margin:0 auto 36px;line-height:1.72;position:relative;}
+.pills-wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative;max-width:600px;margin:0 auto;}
+.pill{display:flex;align-items:center;gap:8px;
+  background:rgba(255,140,0,.07);border:1px solid rgba(255,140,0,.18);
+  border-radius:40px;padding:11px 18px;font-size:13px;font-weight:600;
+  transition:box-shadow .3s,border-color .3s;}
+.pill:hover{border-color:var(--o);box-shadow:0 0 20px rgba(255,140,0,.2);}
 
-.circle-layout{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;}
-.cd-card{background:var(--surf);border:1px solid var(--bdr);border-radius:18px;padding:26px;}
-.cd-head{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--o);font-weight:600;margin-bottom:18px;}
-.member-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.04);}
-.member-row:last-child{border-bottom:none;}
-.m-av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;flex-shrink:0;}
-.m-info{flex:1;}
-.m-name{font-size:14px;font-weight:600;}
-.m-streak{font-size:11px;color:var(--fgd);margin-top:2px;}
-.m-badge{font-size:11px;padding:4px 11px;border-radius:14px;font-weight:700;white-space:nowrap;}
-.bon{background:rgba(255,140,0,.18);color:var(--o);}
-.boff{background:rgba(255,255,255,.06);color:var(--fgd);}
+/* ===================== REVIEWS ===================== */
+.reviews-grid{display:flex;flex-direction:column;gap:14px;}
+.rev{background:var(--surf);border:1px solid var(--bdr);border-radius:16px;padding:24px;transition:border-color .2s,transform .2s;}
+.rev:hover{border-color:rgba(255,140,0,.2);transform:translateY(-2px);}
+.rev-stars{color:var(--o);letter-spacing:3px;font-size:13px;margin-bottom:11px;}
+.rev-text{font-size:14px;color:var(--fgm);line-height:1.68;margin-bottom:12px;font-style:italic;}
+.rev-author{font-size:12px;color:var(--o);font-weight:600;}
 
-.stakes-desc{font-size:13px;color:var(--fgm);line-height:1.6;margin-bottom:16px;}
-.stake-row{display:flex;align-items:center;gap:11px;background:rgba(255,140,0,.06);border:1px solid rgba(255,140,0,.12);border-radius:11px;padding:12px 14px;margin-bottom:8px;cursor:default;transition:border-color .3s,background .3s,box-shadow .3s;}
-.stake-row.active{border-color:var(--o);background:rgba(255,140,0,.13);box-shadow:0 0 18px rgba(255,140,0,.18);}
-.stake-em{font-size:20px;}
-.stake-t{font-size:13px;font-weight:600;}
+/* ===================== STREAK SECTION ===================== */
+.streak-sec{padding:56px 24px;text-align:center;}
+.streak-sec .inner{max-width:700px;margin:0 auto;}
+.s-label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--o);font-weight:600;margin-bottom:18px;}
+.s-row{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;}
+.sd{width:24px;height:24px;border-radius:5px;background:var(--surf);border:1px solid rgba(255,140,0,.08);}
+.sd.on{background:linear-gradient(135deg,var(--og),var(--o));border:none;box-shadow:0 0 7px rgba(255,140,0,.3);}
+.sd.fire{animation:pfire 1.6s ease-in-out infinite alternate;}
+@keyframes pfire{from{box-shadow:0 0 7px rgba(255,140,0,.3);}to{box-shadow:0 0 20px rgba(255,190,60,.8);}}
+.stats-row{display:flex;gap:0;margin-top:40px;border:1px solid var(--bdr);border-radius:16px;overflow:hidden;}
+.stat{flex:1;padding:20px 10px;text-align:center;border-right:1px solid var(--bdr);}
+.stat:last-child{border-right:none;}
+.stat-n{font-family:var(--fd);font-weight:900;font-style:italic;font-size:clamp(28px,8vw,48px);line-height:1;
+  background:linear-gradient(135deg,var(--og),var(--oy));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.stat-l{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--fgd);margin-top:3px;}
 
-/* ========= STEPS ========= */
-.steps-section{padding:88px max(32px,env(safe-area-inset-left,0px));}
-.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:48px;}
-.step{background:var(--surf);border:1px solid var(--bdr);border-radius:16px;padding:28px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s;}
-.step:hover{border-color:rgba(255,140,0,.35);transform:translateY(-5px);}
-.step::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 10% 10%,rgba(255,140,0,.07),transparent 55%);opacity:0;transition:opacity .3s;}
-.step:hover::before{opacity:1;}
-.step-n{font-family:var(--fd);font-weight:900;font-style:italic;font-size:72px;color:rgba(255,140,0,.09);position:absolute;top:6px;right:12px;}
-.step-icon{font-size:32px;margin-bottom:14px;position:relative;}
-.step-title{font-family:var(--fd);font-weight:700;font-size:22px;margin-bottom:8px;position:relative;}
-.step-desc{font-size:13px;color:var(--fgm);line-height:1.65;position:relative;}
+/* ===================== FINAL CTA ===================== */
+.cta-section{padding:88px 24px;padding-bottom:max(88px,calc(60px + env(safe-area-inset-bottom,0px)));
+  text-align:center;position:relative;overflow:hidden;}
+.cta-section::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,140,0,.12),transparent 60%);pointer-events:none;}
+.cta-eye{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--o);font-weight:600;margin-bottom:14px;}
+.cta-h{font-family:var(--fd);font-weight:900;font-style:italic;
+  font-size:clamp(56px,16vw,120px);line-height:.84;text-transform:uppercase;margin-bottom:18px;position:relative;}
+.cta-h .stroke{display:block;-webkit-text-stroke:2.5px var(--o);color:transparent;}
+.cta-sub{font-size:15px;color:var(--fgm);max-width:380px;margin:0 auto 32px;line-height:1.65;position:relative;}
+.cta-btns{display:flex;flex-direction:column;gap:12px;max-width:340px;margin:0 auto;position:relative;}
+.app-badge{display:flex;align-items:center;justify-content:center;gap:14px;
+  background:var(--surf);border:1px solid var(--bdr);padding:16px 24px;border-radius:14px;
+  text-decoration:none;transition:border-color .2s,transform .2s;}
+.app-badge:hover{border-color:rgba(255,140,0,.35);transform:scale(1.02);}
+.badge-icon{font-size:28px;}
+.badge-txt .badge-top{font-size:10px;color:var(--fgd);letter-spacing:.08em;}
+.badge-txt .badge-name{font-size:16px;font-weight:700;}
 
-/* ========= FEAR SECTION ========= */
-.fear-section{background:var(--bg2);border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr);padding:88px max(32px,env(safe-area-inset-left,0px));text-align:center;position:relative;overflow:hidden;}
-.fear-section::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(255,140,0,.1),transparent 62%);pointer-events:none;}
-.fear-big{font-family:var(--fd);font-weight:900;font-style:italic;font-size:clamp(52px,10vw,128px);line-height:.84;text-transform:uppercase;margin-bottom:20px;position:relative;}
-.fear-big .hl{-webkit-text-stroke:2.5px var(--o);color:transparent;display:block;}
-.fear-sub{font-size:17px;color:var(--fgm);max-width:500px;margin:0 auto 36px;line-height:1.72;position:relative;}
+footer{border-top:1px solid var(--bdr);padding:24px;padding-bottom:max(24px,env(safe-area-inset-bottom,0px));
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.foot-left{display:flex;align-items:center;gap:8px;}
+.foot-left img{width:22px;height:22px;border-radius:5px;}
+.foot-brand{font-family:var(--fd);font-weight:900;font-size:15px;letter-spacing:.06em;text-transform:uppercase;
+  background:linear-gradient(90deg,var(--og),var(--oy));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+footer span{font-size:11px;color:var(--fgd);}
 
-/* ========= STAKES PILLS ========= */
-.stakes-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;position:relative;margin-top:36px;}
-.sp{display:flex;align-items:center;gap:8px;background:rgba(255,140,0,.07);border:1px solid rgba(255,140,0,.2);border-radius:40px;padding:12px 20px;font-size:14px;font-weight:600;animation:gp 3s ease-in-out infinite alternate;}
-.sp:nth-child(2){animation-delay:.6s;}.sp:nth-child(3){animation-delay:1.2s;}.sp:nth-child(4){animation-delay:1.8s;}.sp:nth-child(5){animation-delay:.3s;}.sp:nth-child(6){animation-delay:.9s;}
-@keyframes gp{from{box-shadow:0 0 0 transparent;}to{box-shadow:0 0 20px rgba(255,140,0,.2);}}
-
-/* ========= REVIEWS ========= */
-.reviews-section{padding:88px max(32px,env(safe-area-inset-left,0px));}
-.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:48px;}
-.rev-card{background:var(--surf);border:1px solid var(--bdr);border-radius:16px;padding:26px;transition:border-color .2s,transform .2s;}
-.rev-card:hover{border-color:rgba(255,140,0,.22);transform:translateY(-3px);}
-.rev-stars{color:var(--o);font-size:14px;letter-spacing:2px;margin-bottom:12px;}
-.rev-text{font-size:14px;color:var(--fgm);line-height:1.68;margin-bottom:14px;font-style:italic;}
-.rev-author{font-size:12px;color:var(--o);font-weight:600;letter-spacing:.04em;}
-
-/* ========= STREAK BAR ========= */
-.streak-section{background:var(--bg2);border-top:1px solid var(--bdr);padding:60px max(32px,env(safe-area-inset-left,0px));}
-.streak-inner{max-width:900px;margin:0 auto;text-align:center;}
-.s-label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--o);font-weight:600;margin-bottom:20px;}
-.s-row{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;}
-.sd{width:26px;height:26px;border-radius:5px;background:var(--surf);border:1px solid rgba(255,140,0,.1);}
-.sd.on{background:linear-gradient(135deg,var(--og),var(--o));border-color:transparent;box-shadow:0 0 8px rgba(255,140,0,.3);}
-.sd.fire{animation:pf 1.8s ease-in-out infinite alternate;}
-@keyframes pf{from{box-shadow:0 0 8px rgba(255,140,0,.3);}to{box-shadow:0 0 22px rgba(255,180,60,.7);}}
-
-/* ========= FINAL CTA ========= */
-.final-cta{padding:100px max(32px,env(safe-area-inset-left,0px));padding-bottom:max(100px,calc(60px + env(safe-area-inset-bottom,0px)));text-align:center;position:relative;overflow:hidden;}
-.final-cta::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(255,140,0,.12),transparent 62%);pointer-events:none;}
-.fcta-eye{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--o);font-weight:600;margin-bottom:16px;}
-.fcta-h{font-family:var(--fd);font-weight:900;font-style:italic;font-size:clamp(52px,9vw,118px);line-height:.84;text-transform:uppercase;margin-bottom:20px;position:relative;}
-.fcta-h .stroke{-webkit-text-stroke:2.5px var(--o);color:transparent;display:block;}
-.fcta-sub{font-size:16px;color:var(--fgm);max-width:400px;margin:0 auto 36px;line-height:1.65;position:relative;}
-.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;}
-.app-badge{display:inline-flex;align-items:center;gap:12px;background:var(--surf);border:1px solid var(--bdr);padding:14px 24px;border-radius:12px;text-decoration:none;transition:border-color .2s,transform .2s;}
-.app-badge:hover{border-color:rgba(255,140,0,.35);transform:scale(1.03);}
-.b-icon{font-size:26px;}
-.b-txt{text-align:left;}
-.b-top{font-size:10px;color:var(--fgd);letter-spacing:.08em;}
-.b-name{font-size:15px;font-weight:700;}
-
-footer{border-top:1px solid var(--bdr);padding:28px max(32px,env(safe-area-inset-left,0px));padding-bottom:max(28px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
-.foot-brand{display:flex;align-items:center;gap:9px;}
-.foot-brand img{width:24px;height:24px;border-radius:6px;}
-.foot-brand-text{font-family:var(--fd);font-weight:900;font-size:16px;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(90deg,var(--og),var(--oy));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-footer span{font-size:12px;color:var(--fgd);}
-
-/* RESPONSIVE */
-@media(max-width:820px){
-  .hero{grid-template-columns:1fr;min-height:auto;padding-top:calc(72px + env(safe-area-inset-top,0px));padding-bottom:40px;gap:0;}
-  .hero-left{padding-right:0;}
-  .hero-right{display:none;}
-  .nav-links{display:none;}
-  .circle-layout{grid-template-columns:1fr;}
-  .stats-inner{flex-wrap:wrap;}
-  .stat-item{flex:1 1 45%;border-right:none;border-bottom:1px solid var(--bdr);padding:14px 16px;}
-  .stat-item:nth-child(odd){border-right:1px solid var(--bdr);}
-  .stat-num{font-size:36px;}
-  .steps-grid{grid-template-columns:1fr;}
-  .reviews-grid{grid-template-columns:1fr;}
-  .fear-big{font-size:clamp(44px,13vw,80px);}
-  .stakes-row{gap:8px;}
-  .sp{font-size:12px;padding:9px 14px;}
-  .cta-row{flex-direction:column;align-items:center;}
-  .fcta-h{font-size:clamp(44px,13vw,80px);}
-  .hero-h{font-size:clamp(72px,20vw,120px);}
-  .sec-h{font-size:clamp(36px,11vw,60px);}
-  .hero-desc{font-size:14px;}
-  .circle-section,.steps-section,.reviews-section,.fear-section,.final-cta{padding-left:20px;padding-right:20px;padding-top:60px;padding-bottom:60px;}
-  .stats-bar{padding:0;}
-  .streak-section{padding:40px 20px;}
+/* DESKTOP UPGRADES */
+@media(min-width:768px){
+  .hero{flex-direction:row;align-items:center;gap:0;min-height:100svh;padding:calc(72px + env(safe-area-inset-top,0px)) 48px 56px;}
+  .hero-left{flex:1;padding-right:48px;}
+  .hero-actions{flex-direction:row;}
+  .hero-right-desk{flex:0 0 320px;display:flex;justify-content:center;align-items:center;position:relative;}
+  .hero-actions{max-width:none;}
+  .btn-primary,.btn-secondary{width:auto;}
+  .section{padding:88px 48px;}
+  .circle-section{padding:88px 48px;}
+  .steps-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);}
+  .circle-visual{flex-direction:row;align-items:flex-start;gap:40px;}
+  .ring-wrap{width:280px;height:280px;flex-shrink:0;}
+  .ring-center{inset:46px;}
+  .rav{width:48px;height:48px;font-size:13px;}
+  .stakes-section{padding:88px 48px;}
+  .cta-section{padding:100px 48px;}
+  .cta-btns{flex-direction:row;max-width:none;justify-content:center;}
+  .cta-btns .btn-primary{width:auto;}
+  .streak-sec{padding:72px 48px;}
+  .stats-row{max-width:700px;margin:40px auto 0;}
 }
+
+@media(min-width:1024px){
+  .hero{padding:0 max(64px,env(safe-area-inset-left,0px));}
+  .section{max-width:1000px;}
+  .circle-section .inner,.steps-section .inner,.reviews-section .inner,.streak-sec .inner{max-width:1000px;margin:0 auto;}
+  .steps-grid{grid-template-columns:repeat(4,1fr);}
+}
+
 @media(prefers-reduced-motion:reduce){
-  .blob,.phone-wrap,.n1,.n2,.n3,.sp,.sd.fire{animation:none;}
-  .hero-eyebrow,.hero-h,.hero-tag,.hero-desc,.hero-btns{animation:none;opacity:1;}
+  .blob,.hero-glow1,.hero-glow2,.ring-arc,.ticker-inner,.sd.fire,.pulse-ring{animation:none;}
+  .reveal,.hero-badge,.hero-h,.hero-rule,.hero-sub,.hero-actions{animation:none;opacity:1;transform:none;}
 }
 </style>
 </head>
 <body>
 
-<nav>
+<!-- NAV -->
+<nav class="nav">
   <a class="nav-logo" href="#">
     <img src="/logo.png" alt="NeverSkip">
-    <span class="nav-logo-text">NeverSkip</span>
+    <span class="nav-logo-txt">NeverSkip</span>
   </a>
-  <div class="nav-links">
-    <a href="#circle">How it works</a>
-    <a href="#reviews">Reviews</a>
-  </div>
-  <a class="nav-cta" href="https://apps.apple.com/in/app/neverskip/id6798350837" target="_blank">Download Free</a>
+  <a class="nav-btn" href="https://apps.apple.com/in/app/neverskip/id6798350837" target="_blank">Download Free</a>
 </nav>
 
-<!-- ===== HERO ===== -->
-<section class="hero">
-  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
-
-  <!-- LEFT -->
-  <div class="hero-left">
-    <div class="hero-eyebrow">
-      <img src="/logo.png" alt="">
-      <span>Social Accountability · iOS App</span>
-    </div>
-    <h1 class="hero-h">
-      NEVER
-      <span class="stroke">SKIP.</span>
-    </h1>
-    <p class="hero-tag">Your circle is watching.<br>And they set the punishment.</p>
-    <p class="hero-desc">Build a circle with your crew, agree on a consequence before the week starts, and let whoever loses their streak pay the price. No hiding. No excuses.</p>
-    <div class="hero-btns">
-      <a class="btn-fire" href="https://apps.apple.com/in/app/neverskip/id6798350837" target="_blank">🔥 Download on App Store</a>
-      <a class="btn-ghost" href="#circle">See how it works</a>
-    </div>
-  </div>
-
-  <!-- RIGHT — Phone mockup -->
-  <div class="hero-right">
-    <div class="phone-wrap">
-
-      <!-- Floating notifications -->
-      <div class="notif n1">
-        <div><span class="notif-icon">🔥</span><span class="notif-text">Alex checked in</span></div>
-        <div class="notif-sub">14-day streak · 2 min ago</div>
-      </div>
-      <div class="notif n2">
-        <div><span class="notif-icon">💀</span><span class="notif-text">Sam skipped — owes drinks</span></div>
-        <div class="notif-sub">Stakes locked in · this week</div>
-      </div>
-      <div class="notif n3">
-        <div><span class="notif-icon">🏆</span><span class="notif-text">You're #1 in your circle</span></div>
-        <div class="notif-sub">3 of 4 checked in today</div>
-      </div>
-
-      <div class="phone">
-        <div class="phone-notch"></div>
-        <div class="phone-screen">
-
-          <!-- App nav -->
-          <div class="app-nav">
-            <span class="app-brand">NeverSkip</span>
-            <span class="app-streak-chip">🔥 23 days</span>
-          </div>
-
-          <!-- Circle ring -->
-          <div class="circle-ring">
-            <div class="ring-bg"></div>
-            <div class="ring-arc"></div>
-            <div class="member-av av1">AX</div>
-            <div class="member-av av2 av-skip">SM</div>
-            <div class="member-av av3">RL</div>
-            <div class="member-av av4">JD</div>
-            <div class="ring-center">
-              <div class="ring-num">3/4</div>
-              <div class="ring-lbl">checked in</div>
-            </div>
-          </div>
-
-          <!-- Members list -->
-          <div class="phone-members">
-            <div class="pm-row">
-              <div class="pm-av" style="background:linear-gradient(135deg,#ff8c00,#ff6200);">AX</div>
-              <div><div class="pm-name">Alex</div><div class="pm-streak">🔥 14 days</div></div>
-              <div class="pm-dot dot-on"></div>
-            </div>
-            <div class="pm-row">
-              <div class="pm-av" style="background:linear-gradient(135deg,#ff7700,#ff5500);">JD</div>
-              <div><div class="pm-name">Jordan</div><div class="pm-streak">🔥 9 days</div></div>
-              <div class="pm-dot dot-on"></div>
-            </div>
-            <div class="pm-row" style="opacity:.55;">
-              <div class="pm-av" style="background:linear-gradient(135deg,#555,#333);">SM</div>
-              <div><div class="pm-name">Sam</div><div class="pm-streak">💀 skipped</div></div>
-              <div class="pm-dot dot-off"></div>
-            </div>
-            <div class="pm-row">
-              <div class="pm-av" style="background:linear-gradient(135deg,#994400,#cc5500);">RL</div>
-              <div><div class="pm-name">Riley</div><div class="pm-streak">🔥 6 days</div></div>
-              <div class="pm-dot dot-on"></div>
-            </div>
-          </div>
-
-          <!-- Stakes chip -->
-          <div style="background:rgba(255,140,0,.08);border:1px solid rgba(255,140,0,.2);border-radius:9px;padding:9px 11px;margin-top:2px;">
-            <div style="font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--o);font-weight:700;margin-bottom:3px;">This week's stake</div>
-            <div style="font-size:11px;font-weight:600;">🍺 Sam buys drinks Friday</div>
-          </div>
-
-          <!-- CTA -->
-          <div class="phone-cta">✓ Check In Now</div>
-
-        </div><!-- /phone-screen -->
-      </div><!-- /phone -->
-    </div><!-- /phone-wrap -->
-  </div><!-- /hero-right -->
-</section>
-
-<!-- STATS BAR -->
-<div class="stats-bar">
-  <div class="stats-inner">
-    <div class="stat-item"><div class="stat-num" id="cnt-users">4,800+</div><div class="stat-lbl">Active users</div></div>
-    <div class="stat-item"><div class="stat-num" id="cnt-circles">1,200+</div><div class="stat-lbl">Circles formed</div></div>
-    <div class="stat-item"><div class="stat-num" id="cnt-skips">91,000+</div><div class="stat-lbl">Skips prevented</div></div>
-    <div class="stat-item"><div class="stat-num">100%</div><div class="stat-lbl">Free to download</div></div>
+<!-- SHAME TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner" id="tickerInner">
+    <span class="ti"><span class="dot"></span>🔥 Alex · 23-day streak</span>
+    <span class="ti bad"><span class="dot"></span>💀 Sam skipped · owes drinks</span>
+    <span class="ti"><span class="dot"></span>🔥 Jordan checked in · 9 days</span>
+    <span class="ti bad"><span class="dot"></span>😬 Mike hasn't been seen all week</span>
+    <span class="ti"><span class="dot"></span>🏆 Riley hit 30 days</span>
+    <span class="ti bad"><span class="dot"></span>💸 Chris lost · $20 Venmo incoming</span>
+    <span class="ti"><span class="dot"></span>🔥 Taylor · 47-day streak</span>
+    <span class="ti bad"><span class="dot"></span>🍕 Jake skipped again · owes pizza</span>
+    <span class="ti"><span class="dot"></span>✅ 3 of 4 checked in today</span>
+    <!-- duplicate for seamless loop -->
+    <span class="ti"><span class="dot"></span>🔥 Alex · 23-day streak</span>
+    <span class="ti bad"><span class="dot"></span>💀 Sam skipped · owes drinks</span>
+    <span class="ti"><span class="dot"></span>🔥 Jordan checked in · 9 days</span>
+    <span class="ti bad"><span class="dot"></span>😬 Mike hasn't been seen all week</span>
+    <span class="ti"><span class="dot"></span>🏆 Riley hit 30 days</span>
+    <span class="ti bad"><span class="dot"></span>💸 Chris lost · $20 Venmo incoming</span>
+    <span class="ti"><span class="dot"></span>🔥 Taylor · 47-day streak</span>
+    <span class="ti bad"><span class="dot"></span>🍕 Jake skipped again · owes pizza</span>
+    <span class="ti"><span class="dot"></span>✅ 3 of 4 checked in today</span>
   </div>
 </div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow1"></div>
+  <div class="hero-glow2"></div>
+
+  <div class="hero-left">
+    <div class="hero-badge">
+      <span>Social Accountability · iOS App</span>
+    </div>
+
+    <h1 class="hero-h">
+      NEVER
+      <span class="line2">SKIP.</span>
+    </h1>
+
+    <div class="hero-rule"></div>
+
+    <p class="hero-sub">Your circle is watching. And they set the punishment. Build a circle, agree on a consequence, and let whoever breaks their streak pay the price.</p>
+
+    <div class="hero-actions">
+      <a class="btn-primary" href="https://apps.apple.com/in/app/neverskip/id6798350837" target="_blank">🔥 Download on App Store</a>
+      <a class="btn-secondary" href="#circle">See how circles work</a>
+    </div>
+  </div>
+
+  <!-- Desktop phone mock -->
+  <div class="hero-right-desk" style="display:none;" id="deskMock">
+    <div style="position:relative;">
+      <!-- phone frame -->
+      <div style="width:220px;height:440px;border-radius:36px;background:linear-gradient(160deg,#1a1208,#120e06);border:1.5px solid rgba(255,140,0,.2);box-shadow:0 32px 80px rgba(0,0,0,.7),0 0 50px rgba(255,140,0,.1);overflow:hidden;position:relative;">
+        <div style="width:64px;height:20px;border-radius:0 0 12px 12px;background:#06060a;margin:0 auto;position:relative;z-index:3;"></div>
+        <div style="padding:8px 14px 16px;height:calc(100% - 20px);display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-family:var(--fd);font-weight:900;font-size:14px;letter-spacing:.05em;background:linear-gradient(90deg,var(--o),var(--oy));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">NeverSkip</span>
+            <span style="background:rgba(255,140,0,.15);border:1px solid rgba(255,140,0,.3);border-radius:20px;padding:2px 9px;font-size:9px;font-weight:700;color:var(--o);">🔥 23 days</span>
+          </div>
+          <!-- mini ring -->
+          <div style="position:relative;width:130px;height:130px;margin:0 auto;">
+            <div style="position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(255,140,0,.1);"></div>
+            <div style="position:absolute;inset:0;border-radius:50%;border:2px solid transparent;border-top-color:var(--o);border-right-color:var(--o);animation:spin 10s linear infinite;"></div>
+            <div style="position:absolute;inset:0;border-radius:50%;border:2px solid transparent;border-top-color:var(--o);border-right-color:var(--o);animation:spin 10s linear infinite;"></div>
+            <!-- center -->
+            <div style="position:absolute;inset:34px;border-radius:50%;background:rgba(255,140,0,.06);border:1px solid rgba(255,140,0,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+              <span style="font-family:var(--fd);font-weight:900;font-style:italic;font-size:24px;line-height:1;background:linear-gradient(135deg,var(--o),var(--oy));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">3/4</span>
+              <span style="font-size:7px;letter-spacing:.1em;text-transform:uppercase;color:var(--fgd);">in</span>
+            </div>
+            <!-- avatars -->
+            <div style="position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#ff8c00,#ff6200);border:2px solid #120e06;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;">AX</div>
+            <div style="position:absolute;right:-4px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#ff7700,#ff5500);border:2px solid #120e06;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;">JD</div>
+            <div style="position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);width:32px;height:32px;border-radius:50%;filter:grayscale(.7);opacity:.4;background:#444;border:2px solid #120e06;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;">SM</div>
+            <div style="position:absolute;left:-4px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#994400,#cc5500);border:2px solid #120e06;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;">RL</div>
+          </div>
+          <!-- members -->
+          <div style="display:flex;flex-direction:column;gap:4px;">
+            <div style="display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.03);">
+              <div style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#ff8c00,#ff6200);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:800;color:#fff;">AX</div>
+              <span style="font-size:10px;font-weight:600;flex:1;">Alex</span>
+              <div style="width:6px;height:6px;border-radius:50%;background:var(--o);box-shadow:0 0 5px rgba(255,140,0,.7);"></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.03);">
+              <div style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#ff7700,#ff5500);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:800;color:#fff;">JD</div>
+              <span style="font-size:10px;font-weight:600;flex:1;">Jordan</span>
+              <div style="width:6px;height:6px;border-radius:50%;background:var(--o);box-shadow:0 0 5px rgba(255,140,0,.7);"></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.03);opacity:.5;">
+              <div style="width:22px;height:22px;border-radius:50%;background:#333;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:800;color:#fff;">SM</div>
+              <span style="font-size:10px;font-weight:600;flex:1;">Sam 💀</span>
+              <div style="width:6px;height:6px;border-radius:50%;background:#444;"></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.03);">
+              <div style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#994400,#cc5500);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:800;color:#fff;">RL</div>
+              <span style="font-size:10px;font-weight:600;flex:1;">Riley</span>
+              <div style="width:6px;height:6px;border-radius:50%;background:var(--o);box-shadow:0 0 5px rgba(255,140,0,.7);"></div>
+            </div>
+          </div>
+          <!-- stake -->
+          <div style="background:rgba(255,140,0,.08);border:1px solid rgba(255,140,0,.18);border-radius:8px;padding:8px 10px;margin-top:auto;">
+            <div style="font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--o);font-weight:700;margin-bottom:2px;">This week's stake</div>
+            <div style="font-size:10px;font-weight:600;">🍺 Sam buys drinks Friday</div>
+          </div>
+          <!-- check in btn -->
+          <div style="background:linear-gradient(135deg,var(--og),var(--o));border-radius:9px;padding:10px;font-size:11px;font-weight:700;color:#fff;text-align:center;box-shadow:0 0 16px rgba(255,140,0,.3);">✓ Check In</div>
+        </div>
+      </div>
+      <!-- floating notifs -->
+      <div style="position:absolute;top:10%;right:-110px;background:rgba(20,16,10,.92);border:1px solid rgba(255,140,0,.2);border-radius:11px;padding:9px 13px;backdrop-filter:blur(12px);white-space:nowrap;animation:nf1 5s ease-in-out infinite;box-shadow:0 8px 28px rgba(0,0,0,.5);">
+        <div style="font-size:11px;font-weight:600;">🔥 Alex checked in</div>
+        <div style="font-size:9px;color:var(--fgm);margin-top:1px;">14-day streak · just now</div>
+      </div>
+      <div style="position:absolute;bottom:20%;left:-120px;background:rgba(20,16,10,.92);border:1px solid rgba(255,140,0,.2);border-radius:11px;padding:9px 13px;backdrop-filter:blur(12px);white-space:nowrap;animation:nf2 6s ease-in-out infinite;box-shadow:0 8px 28px rgba(0,0,0,.5);">
+        <div style="font-size:11px;font-weight:600;">💀 Sam skipped again</div>
+        <div style="font-size:9px;color:var(--fgm);margin-top:1px;">Owes drinks · this Friday</div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- CIRCLE SECTION -->
 <div id="circle" class="circle-section">
-  <div class="section-inner">
-    <div class="sec-eye">The circle mechanic</div>
-    <h2 class="sec-h">FORM A CIRCLE.<br>SET THE STAKES.<br>NOBODY SKIPS.</h2>
-    <p class="sec-sub">Before the week starts, your circle agrees on what happens to whoever loses their workout streak. It's locked in. No backing out.</p>
+  <div class="inner">
+    <div class="eye reveal">The circle mechanic</div>
+    <h2 class="sh reveal delay-1">FORM A CIRCLE.<br>SET THE STAKES.<br>NOBODY SKIPS.</h2>
+    <p class="ss reveal delay-2">Before the week starts, your circle agrees on what happens to whoever loses their streak. It's locked in. No backing out.</p>
 
-    <div class="circle-layout">
-      <div class="cd-card">
-        <div class="cd-head">🔥 This week's circle</div>
-        <div class="member-row">
-          <div class="m-av" style="background:linear-gradient(135deg,#ff8c00,#ff6200);">AX</div>
-          <div class="m-info"><div class="m-name">Alex</div><div class="m-streak">🔥 14-day streak</div></div>
-          <span class="m-badge bon">Checked in</span>
+    <div class="circle-visual reveal delay-2">
+      <div class="ring-wrap">
+        <div class="ring-track"></div>
+        <div class="ring-arc"></div>
+        <div class="rav rav1" style="background:linear-gradient(135deg,#ff8c00,#ff6200);">AX
+          <div class="pulse-ring"></div>
         </div>
-        <div class="member-row">
-          <div class="m-av" style="background:linear-gradient(135deg,#ff6b00,#cc3300);">JD</div>
-          <div class="m-info"><div class="m-name">Jordan</div><div class="m-streak">🔥 9-day streak</div></div>
-          <span class="m-badge bon">Checked in</span>
+        <div class="rav rav2" style="background:linear-gradient(135deg,#ff7700,#ff5500);">JD
+          <div class="pulse-ring" style="animation-delay:.8s;"></div>
         </div>
-        <div class="member-row">
-          <div class="m-av" style="background:linear-gradient(135deg,#555,#333);">SM</div>
-          <div class="m-info"><div class="m-name">Sam</div><div class="m-streak">💀 Streak broken</div></div>
-          <span class="m-badge boff">Skipped</span>
+        <div class="rav rav3 rav-skip" style="background:#333;">SM</div>
+        <div class="rav rav4" style="background:linear-gradient(135deg,#994400,#cc5500);">RL
+          <div class="pulse-ring" style="animation-delay:1.6s;"></div>
         </div>
-        <div class="member-row">
-          <div class="m-av" style="background:linear-gradient(135deg,#994400,#cc5500);">RL</div>
-          <div class="m-info"><div class="m-name">Riley</div><div class="m-streak">🔥 6-day streak</div></div>
-          <span class="m-badge bon">Checked in</span>
+        <div class="ring-center">
+          <div class="ring-num">3/4</div>
+          <div class="ring-lbl">checked in</div>
         </div>
       </div>
 
-      <div class="cd-card">
-        <div class="cd-head">📋 Stakes — set before the week</div>
-        <p class="stakes-desc">Sam skipped. Sam owes the circle. The group voted at the start of the week — it's locked in and non-negotiable.</p>
-        <div class="stake-row active" id="sr0"><span class="stake-em">🍺</span><span class="stake-t">Sam buys drinks on Friday</span></div>
-        <div class="stake-row" id="sr1"><span class="stake-em">💸</span><span class="stake-t">Loser Venmos everyone $20</span></div>
-        <div class="stake-row" id="sr2"><span class="stake-em">🎉</span><span class="stake-t">Loser throws a house party</span></div>
-        <div class="stake-row" id="sr3"><span class="stake-em">🍕</span><span class="stake-t">Loser pays for pizza night</span></div>
+      <div class="circle-cards">
+        <div class="c-card reveal delay-1">
+          <div class="c-av" style="background:linear-gradient(135deg,#ff8c00,#ff6200);">AX</div>
+          <div class="c-info"><div class="c-name">Alex</div><div class="c-streak">🔥 14-day streak</div></div>
+          <span class="c-status s-on">Checked in</span>
+        </div>
+        <div class="c-card reveal delay-2">
+          <div class="c-av" style="background:linear-gradient(135deg,#ff7700,#ff5500);">JD</div>
+          <div class="c-info"><div class="c-name">Jordan</div><div class="c-streak">🔥 9-day streak</div></div>
+          <span class="c-status s-on">Checked in</span>
+        </div>
+        <div class="c-card reveal delay-3" style="opacity:.6;">
+          <div class="c-av skip" style="background:#333;">SM</div>
+          <div class="c-info"><div class="c-name">Sam</div><div class="c-streak">💀 Streak broken</div></div>
+          <span class="c-status s-off">Skipped</span>
+        </div>
+        <div class="c-card reveal delay-4">
+          <div class="c-av" style="background:linear-gradient(135deg,#994400,#cc5500);">RL</div>
+          <div class="c-info"><div class="c-name">Riley</div><div class="c-streak">🔥 6-day streak</div></div>
+          <span class="c-status s-on">Checked in</span>
+        </div>
+        <div style="background:rgba(255,140,0,.07);border:1px solid rgba(255,140,0,.2);border-radius:12px;padding:14px 16px;margin-top:4px;">
+          <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--o);font-weight:700;margin-bottom:5px;">📋 This week's stake</div>
+          <div style="font-size:14px;font-weight:600;">🍺 Sam buys drinks on Friday — locked in.</div>
+        </div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- STEPS -->
-<div class="steps-section">
-  <div class="section-inner">
-    <div class="sec-eye">How it works</div>
-    <h2 class="sec-h">FOUR STEPS.<br>NO EXCUSES.</h2>
+<!-- HOW IT WORKS -->
+<div class="section steps-section">
+  <div class="inner">
+    <div class="eye reveal">How it works</div>
+    <h2 class="sh reveal delay-1">FOUR STEPS.<br>NO EXCUSES.</h2>
     <div class="steps-grid">
-      <div class="step"><div class="step-n">01</div><div class="step-icon">👥</div><div class="step-title">Build your circle</div><p class="step-desc">Invite your gym friends with a code. Your circle is the group that holds each other accountable every week.</p></div>
-      <div class="step"><div class="step-n">02</div><div class="step-icon">🎯</div><div class="step-title">Set the stakes</div><p class="step-desc">Before the week starts, your circle votes on what the loser does — buys drinks, Venmos money, throws a party. Locked in.</p></div>
-      <div class="step"><div class="step-n">03</div><div class="step-icon">📲</div><div class="step-title">Log your workouts</div><p class="step-desc">Hit the gym. One tap to check in. Done in 4 seconds. Your circle sees it in real time.</p></div>
-      <div class="step"><div class="step-n">04</div><div class="step-icon">💀</div><div class="step-title">Losers pay up</div><p class="step-desc">Break your streak? You pay the agreed consequence. No sympathy. See you next week.</p></div>
+      <div class="step reveal delay-1"><div class="step-bg">01</div><div class="step-icon">👥</div><div class="step-title">Build your circle</div><p class="step-desc">Invite your gym friends with a code. Your circle holds each other accountable every single week.</p></div>
+      <div class="step reveal delay-2"><div class="step-bg">02</div><div class="step-icon">🎯</div><div class="step-title">Set the stakes</div><p class="step-desc">Before the week starts, everyone votes on what the loser does. Drinks, Venmo, house party — locked in.</p></div>
+      <div class="step reveal delay-3"><div class="step-bg">03</div><div class="step-icon">📲</div><div class="step-title">Log your workouts</div><p class="step-desc">Hit the gym. One tap. Done in 4 seconds. Your circle sees it in real time.</p></div>
+      <div class="step reveal delay-4"><div class="step-bg">04</div><div class="step-icon">💀</div><div class="step-title">Losers pay up</div><p class="step-desc">Break your streak? You pay the agreed consequence. No sympathy. See you next week.</p></div>
     </div>
   </div>
 </div>
 
-<!-- FEAR + STAKES -->
-<div class="fear-section">
-  <div class="fear-big">SKIPPING IS<span class="hl">EASY.</span>EXPLAINING<span class="hl">ISN'T.</span></div>
-  <p class="fear-sub">Most fitness apps try to motivate you with streaks and notifications. NeverSkip uses something older and more powerful — social pressure and real consequences you agreed to.</p>
-  <div style="display:flex;justify-content:center;">
-    <a class="btn-fire" href="https://apps.apple.com/in/app/neverskip/id6798350837" target="_blank">🔥 Form your circle. It's free.</a>
-  </div>
-  <div class="stakes-row">
-    <div class="sp"><span>🍺</span> Loser buys rounds</div>
-    <div class="sp"><span>💸</span> $20 Venmo to everyone</div>
-    <div class="sp"><span>🎉</span> Host a house party</div>
-    <div class="sp"><span>🍕</span> Pizza night on you</div>
-    <div class="sp"><span>🧹</span> Clean the apartment</div>
-    <div class="sp"><span>🏃</span> Extra cardio session</div>
+<!-- STAKES BIG -->
+<div class="stakes-section">
+  <div class="stakes-big reveal">SKIPPING IS<span class="hl">EASY.</span>PAYING UP<span class="hl">ISN'T.</span></div>
+  <p class="stakes-sub reveal delay-1">Stakes make the habit real. When missing a workout costs you something — money, dignity, an entire house party — you go. Every time.</p>
+  <div class="pills-wrap reveal delay-2">
+    <div class="pill"><span>🍺</span>Loser buys rounds</div>
+    <div class="pill"><span>💸</span>$20 Venmo</div>
+    <div class="pill"><span>🎉</span>House party</div>
+    <div class="pill"><span>🍕</span>Pizza night</div>
+    <div class="pill"><span>🧹</span>Clean the apartment</div>
+    <div class="pill"><span>🏃</span>Extra cardio</div>
   </div>
 </div>
 
 <!-- REVIEWS -->
-<div id="reviews" class="reviews-section">
-  <div class="section-inner">
-    <div class="sec-eye">What people say</div>
-    <h2 class="sec-h">REAL CIRCLES.<br>REAL STAKES.</h2>
-    <div class="reviews-grid">
-      <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"We set $20 Venmos as the stake. I haven't skipped in 11 weeks. The thought of paying my friends is enough to get me off the couch every single morning."</p><div class="rev-author">Alex M. — 94-day streak</div></div>
-      <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"Sam skipped twice, bought us drinks both times. Sam also has the longest streak in our circle now. The shame-to-motivation pipeline is real."</p><div class="rev-author">Jordan K. — 61-day streak</div></div>
-      <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"I tried every fitness app. This is the only one that works because it makes skipping socially and financially embarrassing. Best $0 I've ever spent."</p><div class="rev-author">Priya S. — 48-day streak</div></div>
+<div class="section reviews-section">
+  <div class="inner">
+    <div class="eye reveal">What people say</div>
+    <h2 class="sh reveal delay-1">REAL CIRCLES.<br>REAL STAKES.</h2>
+    <div class="reviews-grid" style="margin-top:40px;">
+      <div class="rev reveal delay-1"><div class="rev-stars">★★★★★</div><p class="rev-text">"We set $20 Venmos as the stake. I haven't skipped in 11 weeks. The thought of paying my friends is enough to get me off the couch every single morning."</p><div class="rev-author">Alex M. — 94-day streak</div></div>
+      <div class="rev reveal delay-2"><div class="rev-stars">★★★★★</div><p class="rev-text">"Sam skipped twice, bought us drinks both times. Sam also has the longest streak in our circle now. The shame-to-motivation pipeline is real."</p><div class="rev-author">Jordan K. — 61-day streak</div></div>
+      <div class="rev reveal delay-3"><div class="rev-stars">★★★★★</div><p class="rev-text">"I tried every fitness app. This is the only one that works because it makes skipping socially and financially embarrassing. Best $0 I've ever spent."</p><div class="rev-author">Priya S. — 48-day streak</div></div>
     </div>
   </div>
 </div>
 
-<!-- STREAK BAR -->
-<div class="streak-section">
-  <div class="streak-inner">
-    <div class="s-label">30 days. Don't break it.</div>
-    <div class="s-row" id="sRow"></div>
+<!-- STREAK + STATS -->
+<div class="streak-sec">
+  <div class="inner">
+    <div class="s-label reveal">30 days. Don't break it.</div>
+    <div class="s-row reveal delay-1" id="sRow"></div>
+    <div class="stats-row reveal delay-2">
+      <div class="stat"><div class="stat-n" id="cnt-u">4,800+</div><div class="stat-l">Users</div></div>
+      <div class="stat"><div class="stat-n" id="cnt-c">1,200+</div><div class="stat-l">Circles</div></div>
+      <div class="stat"><div class="stat-n" id="cnt-s">91K+</div><div class="stat-l">Skips prevented</div></div>
+    </div>
   </div>
 </div>
 
 <!-- FINAL CTA -->
-<div class="final-cta">
-  <div class="fcta-eye">Free on the App Store</div>
-  <h2 class="fcta-h">YOUR STREAK<span class="stroke">STARTS</span>TODAY.</h2>
-  <p class="fcta-sub">Build your circle. Set the stakes. Log your first workout. The habit forms itself from there.</p>
-  <div class="cta-row">
+<div class="cta-section">
+  <div class="cta-eye reveal">Free on the App Store</div>
+  <h2 class="cta-h reveal delay-1">YOUR<br>STREAK<span class="stroke">STARTS</span>TODAY.</h2>
+  <p class="cta-sub reveal delay-2">Build your circle. Set the stakes. Log your first workout. The habit forms itself.</p>
+  <div class="cta-btns reveal delay-3">
     <a class="app-badge" href="https://apps.apple.com/in/app/neverskip/id6798350837" target="_blank">
-      <span class="b-icon"></span>
-      <div class="b-txt"><div class="b-top">Download on the</div><div class="b-name">App Store</div></div>
+      <span class="badge-icon"></span>
+      <div class="badge-txt"><div class="badge-top">Download on the</div><div class="badge-name">App Store</div></div>
     </a>
-    <a class="btn-fire" href="https://apps.apple.com/in/app/neverskip/id6798350837" target="_blank">🔥 Download Free</a>
+    <a class="btn-primary" href="https://apps.apple.com/in/app/neverskip/id6798350837" target="_blank">🔥 Download Free</a>
   </div>
 </div>
 
 <footer>
-  <div class="foot-brand">
+  <div class="foot-left">
     <img src="/logo.png" alt="NeverSkip">
-    <span class="foot-brand-text">NeverSkip</span>
+    <span class="foot-brand">NeverSkip</span>
   </div>
   <span>Build the habit. Keep the streak.</span>
-  <span>© 2026 NeverSkip</span>
+  <span>© 2026</span>
 </footer>
 
 <script>
+// Show desktop phone mock on wide screens
+(function(){
+  var m=document.getElementById('deskMock');
+  function check(){if(m)m.style.display=window.innerWidth>=768?'flex':'none';}
+  check();window.addEventListener('resize',check);
+})();
+
 // Streak dots
 (function(){
   var r=document.getElementById('sRow');
   for(var i=0;i<30;i++){var d=document.createElement('div');d.className='sd'+(i<24?(i===23?' on fire':' on'):'');r.appendChild(d);}
 })();
 
-// Stakes cycling
-var stakes=[document.getElementById('sr0'),document.getElementById('sr1'),document.getElementById('sr2'),document.getElementById('sr3')];
-var si=0;
-setInterval(function(){
-  stakes.forEach(function(s){s.classList.remove('active');});
-  si=(si+1)%stakes.length;
-  stakes[si].classList.add('active');
-},2000);
+// Scroll reveal
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
 </script>
 </body>
 </html>
