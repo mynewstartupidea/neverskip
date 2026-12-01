@@ -4,238 +4,397 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>NeverSkip — Build the Habit. Keep the Streak.</title>
-<meta name="description" content="Form a circle, set real stakes, and make sure nobody skips. The social accountability app that actually works.">
+<meta name="description" content="Form a circle, set real stakes, and make sure nobody skips.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,700;0,900;1,700;1,900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#06060a;--bg2:#0d0b08;--surf:#141008;--surf2:#1c1508;
-  --bdr:rgba(255,165,0,.1);--fg:#f4ede0;--fgm:rgba(244,237,224,.52);
-  --fgd:rgba(244,237,224,.24);
-  --o:#ff8c00;--og:#ff6b00;--oy:#ffb340;
-  --glow:rgba(255,140,0,.22);--glow2:rgba(255,107,0,.14);
+  --bg:#06060a;--bg2:#0d0b06;--surf:#14100a;
+  --bdr:rgba(255,150,0,.12);--fg:#f5ece0;--fgm:rgba(245,236,224,.5);--fgd:rgba(245,236,224,.22);
+  --o:#ff8c00;--og:#ff6200;--oy:#ffb84d;
+  --glow:rgba(255,140,0,.2);--glow2:rgba(255,98,0,.13);
   --fd:'Barlow Condensed',sans-serif;--fb:'DM Sans',system-ui,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
-body{background:var(--bg);color:var(--fg);font-family:var(--fb);overflow-x:hidden;line-height:1.6;}
-body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px;opacity:.03;pointer-events:none;z-index:9999;}
+body{background:var(--bg);color:var(--fg);font-family:var(--fb);overflow-x:hidden;}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px;opacity:.032;pointer-events:none;z-index:9999;}
 
 /* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;gap:14px;padding:0 max(24px,env(safe-area-inset-left,0px));padding-top:env(safe-area-inset-top,0px);height:calc(60px + env(safe-area-inset-top,0px));background:rgba(6,6,10,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--bdr);}
-.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
-.nav-logo img{width:32px;height:32px;border-radius:8px;flex-shrink:0;}
-.nav-logo-text{font-family:var(--fd);font-weight:900;font-size:19px;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(90deg,var(--o),var(--oy));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.nav-cta{margin-left:auto;background:linear-gradient(135deg,var(--og),var(--o));color:#fff;border:none;padding:9px 20px;border-radius:7px;font-size:12px;font-weight:700;letter-spacing:.03em;text-decoration:none;cursor:pointer;white-space:nowrap;box-shadow:0 0 20px rgba(255,140,0,.25);transition:opacity .2s,box-shadow .2s;}
-.nav-cta:hover{opacity:.88;box-shadow:0 0 32px rgba(255,140,0,.4);}
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;gap:14px;padding:0 max(32px,env(safe-area-inset-left,0px));padding-top:env(safe-area-inset-top,0px);height:calc(62px + env(safe-area-inset-top,0px));background:rgba(6,6,10,.88);backdrop-filter:blur(22px);border-bottom:1px solid var(--bdr);}
+.nav-logo{display:flex;align-items:center;gap:9px;text-decoration:none;}
+.nav-logo img{width:30px;height:30px;border-radius:7px;}
+.nav-logo-text{font-family:var(--fd);font-weight:900;font-size:18px;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(90deg,var(--o),var(--oy));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-links{display:flex;gap:24px;margin-left:24px;}
+.nav-links a{font-size:12px;letter-spacing:.06em;color:var(--fgm);text-decoration:none;transition:color .2s;}
+.nav-links a:hover{color:var(--fg);}
+.nav-cta{margin-left:auto;background:linear-gradient(135deg,var(--og),var(--o));color:#fff;border:none;padding:9px 20px;border-radius:7px;font-size:12px;font-weight:700;text-decoration:none;box-shadow:0 0 20px rgba(255,140,0,.28);transition:opacity .2s,box-shadow .2s;white-space:nowrap;}
+.nav-cta:hover{opacity:.86;box-shadow:0 0 36px rgba(255,140,0,.45);}
 
-/* HERO */
-.hero{min-height:100svh;position:relative;display:flex;flex-direction:column;justify-content:center;padding:calc(80px + env(safe-area-inset-top,0px)) max(28px,env(safe-area-inset-left,0px)) 60px;overflow:hidden;}
-.blob{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;animation:drift 14s ease-in-out infinite alternate;}
-.blob-1{width:700px;height:700px;top:-200px;right:-150px;background:radial-gradient(circle,var(--glow),transparent 68%);}
-.blob-2{width:500px;height:500px;bottom:-120px;left:-120px;background:radial-gradient(circle,var(--glow2),transparent 68%);animation-delay:-6s;}
-.blob-3{width:300px;height:300px;top:40%;left:40%;background:radial-gradient(circle,rgba(255,179,64,.07),transparent 70%);animation-delay:-3s;}
-@keyframes drift{0%{transform:translate(0,0) scale(1);}100%{transform:translate(28px,-36px) scale(1.1);}}
-.hero-top{display:flex;align-items:center;gap:14px;margin-bottom:22px;opacity:0;animation:su .5s .05s ease forwards;}
-.hero-top img{width:60px;height:60px;border-radius:14px;box-shadow:0 0 32px rgba(255,140,0,.4);}
-.hero-eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--o);font-weight:600;}
-.hero-h{font-family:var(--fd);font-weight:900;font-style:italic;font-size:clamp(76px,15vw,190px);line-height:.82;text-transform:uppercase;opacity:0;animation:su .7s .18s ease forwards;}
-.hero-h .stroke{display:block;-webkit-text-stroke:2px var(--o);color:transparent;}
-.hero-sub{font-family:var(--fd);font-weight:700;font-style:italic;font-size:clamp(20px,3.4vw,38px);color:var(--fgm);line-height:1.1;margin-top:18px;max-width:620px;opacity:0;animation:su .7s .34s ease forwards;}
-.hero-desc{font-size:16px;color:var(--fgm);line-height:1.72;max-width:460px;margin-top:18px;opacity:0;animation:su .7s .48s ease forwards;}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px;opacity:0;animation:su .7s .62s ease forwards;}
-@keyframes su{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:translateY(0);}}
-.btn-fire{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--og),var(--o),var(--oy));color:#fff;border:none;padding:15px 30px;border-radius:10px;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;letter-spacing:.02em;box-shadow:0 0 44px rgba(255,140,0,.35);transition:transform .2s,box-shadow .2s;}
-.btn-fire:hover{transform:scale(1.04);box-shadow:0 0 64px rgba(255,140,0,.55);}
-.btn-ghost{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--fgm);border:1px solid var(--bdr);padding:15px 24px;border-radius:10px;font-size:14px;text-decoration:none;transition:border-color .2s,color .2s;}
+/* =================== HERO =================== */
+.hero{min-height:100svh;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0;padding:calc(72px + env(safe-area-inset-top,0px)) max(32px,env(safe-area-inset-left,0px)) 48px;overflow:hidden;}
+.blob{position:absolute;border-radius:50%;filter:blur(100px);pointer-events:none;animation:drift 16s ease-in-out infinite alternate;}
+.b1{width:800px;height:800px;top:-250px;right:-200px;background:radial-gradient(circle,var(--glow),transparent 65%);}
+.b2{width:500px;height:500px;bottom:-150px;left:-100px;background:radial-gradient(circle,var(--glow2),transparent 65%);animation-delay:-7s;}
+.b3{width:280px;height:280px;top:30%;left:45%;background:radial-gradient(circle,rgba(255,184,77,.07),transparent 70%);animation-delay:-3s;}
+@keyframes drift{0%{transform:translate(0,0) scale(1);}100%{transform:translate(24px,-30px) scale(1.09);}}
+
+.hero-left{position:relative;z-index:2;padding-right:40px;}
+.hero-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:20px;opacity:0;animation:su .5s .05s ease forwards;}
+.hero-eyebrow img{width:44px;height:44px;border-radius:11px;box-shadow:0 0 28px rgba(255,140,0,.5);}
+.hero-eyebrow span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--o);font-weight:600;}
+.hero-h{font-family:var(--fd);font-weight:900;font-style:italic;font-size:clamp(72px,10vw,148px);line-height:.82;text-transform:uppercase;margin-bottom:0;opacity:0;animation:su .7s .18s ease forwards;}
+.hero-h .stroke{display:block;-webkit-text-stroke:2.5px var(--o);color:transparent;}
+.hero-tag{font-family:var(--fd);font-weight:700;font-style:italic;font-size:clamp(18px,2.6vw,30px);color:var(--fgm);line-height:1.1;margin-top:16px;opacity:0;animation:su .7s .34s ease forwards;}
+.hero-desc{font-size:15px;color:var(--fgm);line-height:1.72;max-width:420px;margin-top:14px;opacity:0;animation:su .7s .48s ease forwards;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;opacity:0;animation:su .7s .62s ease forwards;}
+@keyframes su{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+.btn-fire{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,var(--og),var(--o),var(--oy));color:#fff;border:none;padding:14px 28px;border-radius:10px;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 0 40px rgba(255,140,0,.35);transition:transform .2s,box-shadow .2s;}
+.btn-fire:hover{transform:scale(1.04);box-shadow:0 0 60px rgba(255,140,0,.55);}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--fgm);border:1px solid var(--bdr);padding:14px 22px;border-radius:10px;font-size:14px;text-decoration:none;transition:border-color .2s,color .2s;}
 .btn-ghost:hover{border-color:rgba(255,140,0,.35);color:var(--fg);}
-.scroll-cue{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--fgd);animation:bob 2.4s ease-in-out infinite;}
-@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(7px);}}
 
-/* CIRCLE SECTION */
-.circle-section{background:var(--bg2);border-top:1px solid var(--bdr);padding:80px max(28px,env(safe-area-inset-left,0px));position:relative;overflow:hidden;}
-.circle-section::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--o),transparent);}
-.cs-inner{max-width:1100px;margin:0 auto;}
-.cs-header{text-align:center;margin-bottom:56px;}
+/* ========= PHONE MOCKUP ========= */
+.hero-right{position:relative;z-index:2;display:flex;justify-content:center;align-items:center;min-height:580px;}
+.phone-wrap{position:relative;animation:float 6s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-16px);}}
+
+.phone{width:240px;height:490px;border-radius:40px;background:linear-gradient(160deg,#1a1208,#120e06);border:1.5px solid rgba(255,140,0,.2);box-shadow:0 32px 100px rgba(0,0,0,.7),0 0 60px rgba(255,140,0,.12),inset 0 1px 0 rgba(255,180,60,.12);position:relative;overflow:hidden;}
+.phone-notch{width:72px;height:22px;border-radius:0 0 14px 14px;background:#06060a;margin:0 auto;position:relative;z-index:3;}
+.phone-screen{padding:10px 14px 16px;height:calc(100% - 22px);overflow:hidden;display:flex;flex-direction:column;gap:9px;}
+
+/* app header inside phone */
+.app-nav{display:flex;align-items:center;justify-content:space-between;}
+.app-brand{font-family:var(--fd);font-weight:900;font-size:15px;letter-spacing:.06em;background:linear-gradient(90deg,var(--o),var(--oy));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.app-streak-chip{background:rgba(255,140,0,.15);border:1px solid rgba(255,140,0,.3);border-radius:20px;padding:3px 10px;font-size:10px;font-weight:700;color:var(--o);}
+
+/* circle visual inside phone */
+.circle-ring{position:relative;width:154px;height:154px;margin:0 auto;}
+.ring-bg{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,140,0,.12);}
+.ring-arc{position:absolute;inset:0;border-radius:50%;border:2px solid transparent;border-top-color:var(--o);border-right-color:var(--o);border-bottom-color:rgba(255,140,0,.2);transform:rotate(-30deg);box-shadow:0 0 14px rgba(255,140,0,.3);}
+.ring-center{position:absolute;inset:28px;border-radius:50%;background:linear-gradient(135deg,rgba(255,140,0,.1),rgba(255,98,0,.06));border:1px solid rgba(255,140,0,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.ring-num{font-family:var(--fd);font-weight:900;font-style:italic;font-size:28px;line-height:1;background:linear-gradient(135deg,var(--o),var(--oy));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.ring-lbl{font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--fgd);margin-top:1px;}
+
+.member-av{position:absolute;width:34px;height:34px;border-radius:50%;border:2px solid var(--bg);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;}
+.av1{top:-4px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#ff8c00,#ff6200);}
+.av2{right:-4px;top:38%;transform:translateY(-50%);background:linear-gradient(135deg,#cc5500,#993300);}
+.av3{bottom:-4px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#994400,#cc5500);}
+.av4{left:-4px;top:38%;transform:translateY(-50%);background:linear-gradient(135deg,#ff7700,#ff5500);}
+.av-skip{opacity:.4;filter:grayscale(.6);}
+.av-skip::after{content:'💀';position:absolute;bottom:-4px;right:-4px;font-size:9px;}
+
+/* phone member list */
+.phone-members{display:flex;flex-direction:column;gap:5px;}
+.pm-row{display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:9px;background:rgba(255,255,255,.03);}
+.pm-av{width:24px;height:24px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#fff;}
+.pm-name{font-size:11px;font-weight:600;flex:1;}
+.pm-streak{font-size:9px;color:var(--fgd);}
+.pm-dot{width:7px;height:7px;border-radius:50%;}
+.dot-on{background:var(--o);box-shadow:0 0 6px rgba(255,140,0,.7);}
+.dot-off{background:rgba(255,255,255,.15);}
+
+/* phone CTA */
+.phone-cta{margin-top:auto;background:linear-gradient(135deg,var(--og),var(--o));border:none;border-radius:10px;padding:11px;font-size:12px;font-weight:700;color:#fff;text-align:center;cursor:pointer;box-shadow:0 0 20px rgba(255,140,0,.3);}
+
+/* FLOATING NOTIFICATION CARDS */
+.notif{position:absolute;background:rgba(20,16,10,.9);border:1px solid rgba(255,140,0,.2);border-radius:12px;padding:10px 14px;backdrop-filter:blur(12px);white-space:nowrap;box-shadow:0 8px 32px rgba(0,0,0,.5);}
+.notif-icon{font-size:14px;margin-right:6px;}
+.notif-text{font-size:11px;font-weight:600;color:var(--fg);}
+.notif-sub{font-size:10px;color:var(--fgm);margin-top:1px;}
+
+.n1{top:5%;right:-18%;animation:nfloat1 5s ease-in-out infinite;}
+.n2{bottom:22%;left:-22%;animation:nfloat2 5.5s ease-in-out infinite;}
+.n3{top:48%;right:-24%;animation:nfloat3 6s ease-in-out infinite;}
+@keyframes nfloat1{0%,100%{transform:translateY(0) rotate(-2deg);}50%{transform:translateY(-10px) rotate(1deg);}}
+@keyframes nfloat2{0%,100%{transform:translateY(0) rotate(2deg);}50%{transform:translateY(-8px) rotate(-1deg);}}
+@keyframes nfloat3{0%,100%{transform:translateY(0) rotate(-1deg);}50%{transform:translateY(-12px) rotate(2deg);}}
+
+/* ========= STATS BAR ========= */
+.stats-bar{background:var(--bg2);border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr);padding:36px max(32px,env(safe-area-inset-left,0px));}
+.stats-inner{max-width:1100px;margin:0 auto;display:flex;gap:0;}
+.stat-item{flex:1;padding:0 32px;border-right:1px solid var(--bdr);text-align:center;}
+.stat-item:last-child{border-right:none;}
+.stat-num{font-family:var(--fd);font-weight:900;font-size:52px;line-height:1;background:linear-gradient(135deg,var(--og),var(--oy));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.stat-lbl{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--fgd);margin-top:4px;}
+
+/* ========= CIRCLE SECTION ========= */
+.circle-section{padding:88px max(32px,env(safe-area-inset-left,0px));background:var(--bg2);border-top:2px solid;border-image:linear-gradient(90deg,transparent,var(--o),transparent) 1;position:relative;overflow:hidden;}
+.section-inner{max-width:1100px;margin:0 auto;}
 .sec-eye{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--o);font-weight:600;margin-bottom:10px;}
-.sec-h{font-family:var(--fd);font-weight:900;font-style:italic;font-size:clamp(44px,6.5vw,88px);line-height:.87;text-transform:uppercase;margin-bottom:14px;text-wrap:balance;}
-.sec-sub{font-size:15px;color:var(--fgm);max-width:480px;margin:0 auto;line-height:1.72;}
-.circle-demo{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:900px;margin:0 auto;}
-.cd-panel{background:var(--surf);border:1px solid var(--bdr);border-radius:16px;padding:24px;}
-.cd-title{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--o);font-weight:600;margin-bottom:18px;}
-.member-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.04);}
+.sec-h{font-family:var(--fd);font-weight:900;font-style:italic;font-size:clamp(44px,6vw,82px);line-height:.87;text-transform:uppercase;margin-bottom:14px;text-wrap:balance;}
+.sec-sub{font-size:15px;color:var(--fgm);max-width:480px;line-height:1.72;margin-bottom:52px;}
+
+.circle-layout{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;}
+.cd-card{background:var(--surf);border:1px solid var(--bdr);border-radius:18px;padding:26px;}
+.cd-head{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--o);font-weight:600;margin-bottom:18px;}
+.member-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.04);}
 .member-row:last-child{border-bottom:none;}
-.m-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;flex-shrink:0;}
-.m-name{font-size:14px;font-weight:600;flex:1;}
-.m-streak{font-size:12px;color:var(--fgd);}
-.m-badge{font-size:11px;padding:3px 10px;border-radius:12px;font-weight:700;}
+.m-av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;flex-shrink:0;}
+.m-info{flex:1;}
+.m-name{font-size:14px;font-weight:600;}
+.m-streak{font-size:11px;color:var(--fgd);margin-top:2px;}
+.m-badge{font-size:11px;padding:4px 11px;border-radius:14px;font-weight:700;white-space:nowrap;}
 .bon{background:rgba(255,140,0,.18);color:var(--o);}
 .boff{background:rgba(255,255,255,.06);color:var(--fgd);}
-.stake-pill{display:flex;align-items:center;gap:10px;background:rgba(255,140,0,.07);border:1px solid rgba(255,140,0,.14);border-radius:10px;padding:12px 14px;margin-bottom:8px;cursor:default;transition:border-color .3s,background .3s,box-shadow .3s;}
-.stake-pill.active{border-color:var(--o);background:rgba(255,140,0,.14);box-shadow:0 0 16px rgba(255,140,0,.2);}
-.stake-emoji{font-size:20px;}
-.stake-text{font-size:13px;font-weight:600;color:var(--fg);}
-.stakes-desc{font-size:13px;color:var(--fgm);line-height:1.6;margin-bottom:14px;}
 
-/* STEPS */
-.steps-section{padding:80px max(28px,env(safe-area-inset-left,0px));}
-.steps-inner{max-width:1100px;margin:0 auto;}
+.stakes-desc{font-size:13px;color:var(--fgm);line-height:1.6;margin-bottom:16px;}
+.stake-row{display:flex;align-items:center;gap:11px;background:rgba(255,140,0,.06);border:1px solid rgba(255,140,0,.12);border-radius:11px;padding:12px 14px;margin-bottom:8px;cursor:default;transition:border-color .3s,background .3s,box-shadow .3s;}
+.stake-row.active{border-color:var(--o);background:rgba(255,140,0,.13);box-shadow:0 0 18px rgba(255,140,0,.18);}
+.stake-em{font-size:20px;}
+.stake-t{font-size:13px;font-weight:600;}
+
+/* ========= STEPS ========= */
+.steps-section{padding:88px max(32px,env(safe-area-inset-left,0px));}
 .steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:48px;}
 .step{background:var(--surf);border:1px solid var(--bdr);border-radius:16px;padding:28px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s;}
-.step:hover{border-color:rgba(255,140,0,.35);transform:translateY(-4px);}
-.step::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 15% 15%,rgba(255,140,0,.08),transparent 55%);opacity:0;transition:opacity .3s;}
-.step:hover::after{opacity:1;}
-.step-n{font-family:var(--fd);font-weight:900;font-style:italic;font-size:68px;line-height:1;color:rgba(255,140,0,.1);position:absolute;top:8px;right:12px;}
-.step-icon{font-size:30px;margin-bottom:14px;position:relative;z-index:1;}
-.step-title{font-family:var(--fd);font-weight:700;font-size:21px;margin-bottom:7px;position:relative;z-index:1;}
-.step-desc{font-size:13px;color:var(--fgm);line-height:1.65;position:relative;z-index:1;}
+.step:hover{border-color:rgba(255,140,0,.35);transform:translateY(-5px);}
+.step::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 10% 10%,rgba(255,140,0,.07),transparent 55%);opacity:0;transition:opacity .3s;}
+.step:hover::before{opacity:1;}
+.step-n{font-family:var(--fd);font-weight:900;font-style:italic;font-size:72px;color:rgba(255,140,0,.09);position:absolute;top:6px;right:12px;}
+.step-icon{font-size:32px;margin-bottom:14px;position:relative;}
+.step-title{font-family:var(--fd);font-weight:700;font-size:22px;margin-bottom:8px;position:relative;}
+.step-desc{font-size:13px;color:var(--fgm);line-height:1.65;position:relative;}
 
-/* STAKES BIG */
-.stakes-section{background:var(--bg2);border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr);padding:80px max(28px,env(safe-area-inset-left,0px));position:relative;overflow:hidden;text-align:center;}
-.stakes-section::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(255,140,0,.1),transparent 65%);pointer-events:none;}
-.stakes-big{font-family:var(--fd);font-weight:900;font-style:italic;font-size:clamp(52px,10vw,130px);line-height:.84;text-transform:uppercase;margin-bottom:20px;position:relative;}
-.stakes-big .hl{-webkit-text-stroke:2px var(--o);color:transparent;display:block;}
-.stakes-sub{font-size:16px;color:var(--fgm);max-width:480px;margin:0 auto 40px;line-height:1.72;position:relative;}
-.stakes-grid{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:700px;margin:0 auto;position:relative;}
-.sg-pill{display:flex;align-items:center;gap:8px;background:rgba(255,140,0,.07);border:1px solid rgba(255,140,0,.2);border-radius:40px;padding:12px 20px;font-size:14px;font-weight:600;animation:gpill 3s ease-in-out infinite alternate;}
-.sg-pill:nth-child(2){animation-delay:.6s;}.sg-pill:nth-child(3){animation-delay:1.2s;}.sg-pill:nth-child(4){animation-delay:1.8s;}.sg-pill:nth-child(5){animation-delay:.3s;}.sg-pill:nth-child(6){animation-delay:.9s;}
-@keyframes gpill{from{box-shadow:0 0 0 rgba(255,140,0,0);}to{box-shadow:0 0 18px rgba(255,140,0,.22);}}
+/* ========= FEAR SECTION ========= */
+.fear-section{background:var(--bg2);border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr);padding:88px max(32px,env(safe-area-inset-left,0px));text-align:center;position:relative;overflow:hidden;}
+.fear-section::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(255,140,0,.1),transparent 62%);pointer-events:none;}
+.fear-big{font-family:var(--fd);font-weight:900;font-style:italic;font-size:clamp(52px,10vw,128px);line-height:.84;text-transform:uppercase;margin-bottom:20px;position:relative;}
+.fear-big .hl{-webkit-text-stroke:2.5px var(--o);color:transparent;display:block;}
+.fear-sub{font-size:17px;color:var(--fgm);max-width:500px;margin:0 auto 36px;line-height:1.72;position:relative;}
 
-/* FEAR */
-.fear-section{padding:96px max(28px,env(safe-area-inset-left,0px));max-width:860px;margin:0 auto;text-align:center;}
-.fear-big{font-family:var(--fd);font-weight:900;font-style:italic;font-size:clamp(50px,10vw,120px);line-height:.85;text-transform:uppercase;margin-bottom:22px;}
-.fear-big .hl{-webkit-text-stroke:2px var(--o);color:transparent;display:block;}
-.fear-sub{font-size:17px;color:var(--fgm);line-height:1.72;max-width:500px;margin:0 auto 34px;}
+/* ========= STAKES PILLS ========= */
+.stakes-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;position:relative;margin-top:36px;}
+.sp{display:flex;align-items:center;gap:8px;background:rgba(255,140,0,.07);border:1px solid rgba(255,140,0,.2);border-radius:40px;padding:12px 20px;font-size:14px;font-weight:600;animation:gp 3s ease-in-out infinite alternate;}
+.sp:nth-child(2){animation-delay:.6s;}.sp:nth-child(3){animation-delay:1.2s;}.sp:nth-child(4){animation-delay:1.8s;}.sp:nth-child(5){animation-delay:.3s;}.sp:nth-child(6){animation-delay:.9s;}
+@keyframes gp{from{box-shadow:0 0 0 transparent;}to{box-shadow:0 0 20px rgba(255,140,0,.2);}}
 
-/* STREAK */
-.streak-bar{padding:60px max(28px,env(safe-area-inset-left,0px));max-width:1100px;margin:0 auto;}
-.streak-label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--o);font-weight:600;text-align:center;margin-bottom:22px;}
-.streak-row{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;}
-.sday{width:26px;height:26px;border-radius:5px;background:var(--surf);border:1px solid rgba(255,140,0,.1);}
-.sday.on{background:linear-gradient(135deg,var(--og),var(--o));border-color:transparent;box-shadow:0 0 8px rgba(255,140,0,.3);}
-.sday.fire{animation:pfyre 1.8s ease-in-out infinite alternate;}
-@keyframes pfyre{from{box-shadow:0 0 8px rgba(255,140,0,.3);}to{box-shadow:0 0 20px rgba(255,179,64,.7);}}
-.streak-stats{display:flex;justify-content:center;gap:60px;margin-top:36px;flex-wrap:wrap;}
-.ss{text-align:center;}
-.ss-n{font-family:var(--fd);font-weight:900;font-size:52px;line-height:1;background:linear-gradient(135deg,var(--og),var(--oy));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.ss-l{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--fgd);margin-top:4px;}
-
-/* REVIEWS */
-.reviews-section{background:var(--bg2);border-top:1px solid var(--bdr);padding:80px max(28px,env(safe-area-inset-left,0px));}
-.reviews-inner{max-width:1100px;margin:0 auto;}
+/* ========= REVIEWS ========= */
+.reviews-section{padding:88px max(32px,env(safe-area-inset-left,0px));}
 .reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:48px;}
-.review{background:var(--surf);border:1px solid var(--bdr);border-radius:14px;padding:24px;transition:border-color .2s;}
-.review:hover{border-color:rgba(255,140,0,.2);}
-.rev-stars{font-size:14px;margin-bottom:10px;letter-spacing:2px;color:var(--o);}
-.rev-text{font-size:14px;color:var(--fgm);line-height:1.65;margin-bottom:14px;font-style:italic;}
+.rev-card{background:var(--surf);border:1px solid var(--bdr);border-radius:16px;padding:26px;transition:border-color .2s,transform .2s;}
+.rev-card:hover{border-color:rgba(255,140,0,.22);transform:translateY(-3px);}
+.rev-stars{color:var(--o);font-size:14px;letter-spacing:2px;margin-bottom:12px;}
+.rev-text{font-size:14px;color:var(--fgm);line-height:1.68;margin-bottom:14px;font-style:italic;}
 .rev-author{font-size:12px;color:var(--o);font-weight:600;letter-spacing:.04em;}
 
-/* FINAL CTA */
-.final-cta{background:var(--bg2);border-top:1px solid var(--bdr);padding:100px max(28px,env(safe-area-inset-left,0px));padding-bottom:max(100px,calc(60px + env(safe-area-inset-bottom,0px)));text-align:center;position:relative;overflow:hidden;}
-.final-cta::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(255,140,0,.13),transparent 62%);pointer-events:none;}
+/* ========= STREAK BAR ========= */
+.streak-section{background:var(--bg2);border-top:1px solid var(--bdr);padding:60px max(32px,env(safe-area-inset-left,0px));}
+.streak-inner{max-width:900px;margin:0 auto;text-align:center;}
+.s-label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--o);font-weight:600;margin-bottom:20px;}
+.s-row{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;}
+.sd{width:26px;height:26px;border-radius:5px;background:var(--surf);border:1px solid rgba(255,140,0,.1);}
+.sd.on{background:linear-gradient(135deg,var(--og),var(--o));border-color:transparent;box-shadow:0 0 8px rgba(255,140,0,.3);}
+.sd.fire{animation:pf 1.8s ease-in-out infinite alternate;}
+@keyframes pf{from{box-shadow:0 0 8px rgba(255,140,0,.3);}to{box-shadow:0 0 22px rgba(255,180,60,.7);}}
+
+/* ========= FINAL CTA ========= */
+.final-cta{padding:100px max(32px,env(safe-area-inset-left,0px));padding-bottom:max(100px,calc(60px + env(safe-area-inset-bottom,0px)));text-align:center;position:relative;overflow:hidden;}
+.final-cta::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(255,140,0,.12),transparent 62%);pointer-events:none;}
 .fcta-eye{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--o);font-weight:600;margin-bottom:16px;}
 .fcta-h{font-family:var(--fd);font-weight:900;font-style:italic;font-size:clamp(52px,9vw,118px);line-height:.84;text-transform:uppercase;margin-bottom:20px;position:relative;}
-.fcta-h .stroke{-webkit-text-stroke:2px var(--o);color:transparent;display:block;}
+.fcta-h .stroke{-webkit-text-stroke:2.5px var(--o);color:transparent;display:block;}
 .fcta-sub{font-size:16px;color:var(--fgm);max-width:400px;margin:0 auto 36px;line-height:1.65;position:relative;}
 .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;}
-.app-badge{display:inline-flex;align-items:center;gap:12px;background:var(--surf);border:1px solid var(--bdr);padding:13px 22px;border-radius:12px;text-decoration:none;transition:border-color .2s,transform .2s;}
+.app-badge{display:inline-flex;align-items:center;gap:12px;background:var(--surf);border:1px solid var(--bdr);padding:14px 24px;border-radius:12px;text-decoration:none;transition:border-color .2s,transform .2s;}
 .app-badge:hover{border-color:rgba(255,140,0,.35);transform:scale(1.03);}
-.badge-icon{font-size:26px;}
-.badge-txt{text-align:left;}
-.badge-top{font-size:10px;color:var(--fgd);letter-spacing:.08em;}
-.badge-name{font-size:15px;font-weight:700;color:var(--fg);}
+.b-icon{font-size:26px;}
+.b-txt{text-align:left;}
+.b-top{font-size:10px;color:var(--fgd);letter-spacing:.08em;}
+.b-name{font-size:15px;font-weight:700;}
 
-footer{border-top:1px solid var(--bdr);padding:28px max(28px,env(safe-area-inset-left,0px));padding-bottom:max(28px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
-.foot-left{display:flex;align-items:center;gap:10px;}
-.foot-left img{width:26px;height:26px;border-radius:6px;}
-.foot-logo-text{font-family:var(--fd);font-weight:900;font-size:16px;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(90deg,var(--og),var(--oy));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+footer{border-top:1px solid var(--bdr);padding:28px max(32px,env(safe-area-inset-left,0px));padding-bottom:max(28px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.foot-brand{display:flex;align-items:center;gap:9px;}
+.foot-brand img{width:24px;height:24px;border-radius:6px;}
+.foot-brand-text{font-family:var(--fd);font-weight:900;font-size:16px;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(90deg,var(--og),var(--oy));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
 footer span{font-size:12px;color:var(--fgd);}
 
-@media(max-width:680px){.circle-demo{grid-template-columns:1fr;}.streak-stats{gap:28px;}.ss-n{font-size:40px;}}
-@media(prefers-reduced-motion:reduce){.blob,.scroll-cue,.sg-pill,.sday.fire{animation:none;}.hero-top,.hero-h,.hero-sub,.hero-desc,.hero-actions{animation:none;opacity:1;}}
+/* RESPONSIVE */
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr;min-height:auto;padding-bottom:32px;}
+  .hero-left{padding-right:0;}
+  .hero-right{min-height:420px;}
+  .n1,.n2,.n3{display:none;}
+  .nav-links{display:none;}
+  .circle-layout{grid-template-columns:1fr;}
+  .stats-inner{flex-wrap:wrap;}
+  .stat-item{flex:1 1 45%;border-right:none;border-bottom:1px solid var(--bdr);padding:16px 20px;}
+  .stat-item:nth-child(odd){border-right:1px solid var(--bdr);}
+}
+@media(prefers-reduced-motion:reduce){
+  .blob,.phone-wrap,.n1,.n2,.n3,.sp,.sd.fire{animation:none;}
+  .hero-eyebrow,.hero-h,.hero-tag,.hero-desc,.hero-btns{animation:none;opacity:1;}
+}
 </style>
 </head>
 <body>
 
 <nav>
   <a class="nav-logo" href="#">
-    <img src="/logo.png" alt="NeverSkip logo">
+    <img src="/logo.png" alt="NeverSkip">
     <span class="nav-logo-text">NeverSkip</span>
   </a>
+  <div class="nav-links">
+    <a href="#circle">How it works</a>
+    <a href="#reviews">Reviews</a>
+  </div>
   <a class="nav-cta" href="https://apps.apple.com/app/neverskip/id6742452061" target="_blank">Download Free</a>
 </nav>
 
-<!-- HERO -->
+<!-- ===== HERO ===== -->
 <section class="hero">
-  <div class="blob blob-1"></div>
-  <div class="blob blob-2"></div>
-  <div class="blob blob-3"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 
-  <div class="hero-top">
-    <img src="/logo.png" alt="NeverSkip">
-    <span class="hero-eyebrow">Social Accountability · Habit Tracking · iOS App</span>
+  <!-- LEFT -->
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <img src="/logo.png" alt="">
+      <span>Social Accountability · iOS App</span>
+    </div>
+    <h1 class="hero-h">
+      NEVER
+      <span class="stroke">SKIP.</span>
+    </h1>
+    <p class="hero-tag">Your circle is watching.<br>And they set the punishment.</p>
+    <p class="hero-desc">Build a circle with your crew, agree on a consequence before the week starts, and let whoever loses their streak pay the price. No hiding. No excuses.</p>
+    <div class="hero-btns">
+      <a class="btn-fire" href="https://apps.apple.com/app/neverskip/id6742452061" target="_blank">🔥 Download on App Store</a>
+      <a class="btn-ghost" href="#circle">See how it works</a>
+    </div>
   </div>
 
-  <h1 class="hero-h">
-    NEVER
-    <span class="stroke">SKIP.</span>
-  </h1>
+  <!-- RIGHT — Phone mockup -->
+  <div class="hero-right">
+    <div class="phone-wrap">
 
-  <p class="hero-sub">Your circle will know. And they set the punishment.</p>
+      <!-- Floating notifications -->
+      <div class="notif n1">
+        <div><span class="notif-icon">🔥</span><span class="notif-text">Alex checked in</span></div>
+        <div class="notif-sub">14-day streak · 2 min ago</div>
+      </div>
+      <div class="notif n2">
+        <div><span class="notif-icon">💀</span><span class="notif-text">Sam skipped — owes drinks</span></div>
+        <div class="notif-sub">Stakes locked in · this week</div>
+      </div>
+      <div class="notif n3">
+        <div><span class="notif-icon">🏆</span><span class="notif-text">You're #1 in your circle</span></div>
+        <div class="notif-sub">3 of 4 checked in today</div>
+      </div>
 
-  <p class="hero-desc">Build a circle with your crew. Set real stakes before the week starts. Whoever loses their streak pays the price — drinks, money, chores, whatever you agreed to. No hiding.</p>
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
 
-  <div class="hero-actions">
-    <a class="btn-fire" href="https://apps.apple.com/app/neverskip/id6742452061" target="_blank">🔥 Download on App Store</a>
-    <a class="btn-ghost" href="#circle">See how circles work</a>
-  </div>
+          <!-- App nav -->
+          <div class="app-nav">
+            <span class="app-brand">NeverSkip</span>
+            <span class="app-streak-chip">🔥 23 days</span>
+          </div>
 
-  <div class="scroll-cue">
-    <span>scroll</span>
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M2 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </div>
+          <!-- Circle ring -->
+          <div class="circle-ring">
+            <div class="ring-bg"></div>
+            <div class="ring-arc"></div>
+            <div class="member-av av1">AX</div>
+            <div class="member-av av2 av-skip">SM</div>
+            <div class="member-av av3">RL</div>
+            <div class="member-av av4">JD</div>
+            <div class="ring-center">
+              <div class="ring-num">3/4</div>
+              <div class="ring-lbl">checked in</div>
+            </div>
+          </div>
+
+          <!-- Members list -->
+          <div class="phone-members">
+            <div class="pm-row">
+              <div class="pm-av" style="background:linear-gradient(135deg,#ff8c00,#ff6200);">AX</div>
+              <div><div class="pm-name">Alex</div><div class="pm-streak">🔥 14 days</div></div>
+              <div class="pm-dot dot-on"></div>
+            </div>
+            <div class="pm-row">
+              <div class="pm-av" style="background:linear-gradient(135deg,#ff7700,#ff5500);">JD</div>
+              <div><div class="pm-name">Jordan</div><div class="pm-streak">🔥 9 days</div></div>
+              <div class="pm-dot dot-on"></div>
+            </div>
+            <div class="pm-row" style="opacity:.55;">
+              <div class="pm-av" style="background:linear-gradient(135deg,#555,#333);">SM</div>
+              <div><div class="pm-name">Sam</div><div class="pm-streak">💀 skipped</div></div>
+              <div class="pm-dot dot-off"></div>
+            </div>
+            <div class="pm-row">
+              <div class="pm-av" style="background:linear-gradient(135deg,#994400,#cc5500);">RL</div>
+              <div><div class="pm-name">Riley</div><div class="pm-streak">🔥 6 days</div></div>
+              <div class="pm-dot dot-on"></div>
+            </div>
+          </div>
+
+          <!-- Stakes chip -->
+          <div style="background:rgba(255,140,0,.08);border:1px solid rgba(255,140,0,.2);border-radius:9px;padding:9px 11px;margin-top:2px;">
+            <div style="font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--o);font-weight:700;margin-bottom:3px;">This week's stake</div>
+            <div style="font-size:11px;font-weight:600;">🍺 Sam buys drinks Friday</div>
+          </div>
+
+          <!-- CTA -->
+          <div class="phone-cta">✓ Check In Now</div>
+
+        </div><!-- /phone-screen -->
+      </div><!-- /phone -->
+    </div><!-- /phone-wrap -->
+  </div><!-- /hero-right -->
 </section>
 
-<!-- CIRCLE MECHANIC -->
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item"><div class="stat-num" id="cnt-users">4,800+</div><div class="stat-lbl">Active users</div></div>
+    <div class="stat-item"><div class="stat-num" id="cnt-circles">1,200+</div><div class="stat-lbl">Circles formed</div></div>
+    <div class="stat-item"><div class="stat-num" id="cnt-skips">91,000+</div><div class="stat-lbl">Skips prevented</div></div>
+    <div class="stat-item"><div class="stat-num">100%</div><div class="stat-lbl">Free to download</div></div>
+  </div>
+</div>
+
+<!-- CIRCLE SECTION -->
 <div id="circle" class="circle-section">
-  <div class="cs-inner">
-    <div class="cs-header">
-      <div class="sec-eye">The circle</div>
-      <h2 class="sec-h">FORM A CIRCLE.<br>SET THE STAKES.<br>NOBODY SKIPS.</h2>
-      <p class="sec-sub">Before the week starts, your circle agrees on what happens to whoever loses their workout streak. Then you all watch each other.</p>
-    </div>
-    <div class="circle-demo">
-      <div class="cd-panel">
-        <div class="cd-title">🔥 This week's circle</div>
+  <div class="section-inner">
+    <div class="sec-eye">The circle mechanic</div>
+    <h2 class="sec-h">FORM A CIRCLE.<br>SET THE STAKES.<br>NOBODY SKIPS.</h2>
+    <p class="sec-sub">Before the week starts, your circle agrees on what happens to whoever loses their workout streak. It's locked in. No backing out.</p>
+
+    <div class="circle-layout">
+      <div class="cd-card">
+        <div class="cd-head">🔥 This week's circle</div>
         <div class="member-row">
-          <div class="m-av" style="background:linear-gradient(135deg,#ff8c00,#ff6b00);">AX</div>
-          <div><div class="m-name">Alex</div><div class="m-streak">🔥 14-day streak</div></div>
+          <div class="m-av" style="background:linear-gradient(135deg,#ff8c00,#ff6200);">AX</div>
+          <div class="m-info"><div class="m-name">Alex</div><div class="m-streak">🔥 14-day streak</div></div>
           <span class="m-badge bon">Checked in</span>
         </div>
         <div class="member-row">
           <div class="m-av" style="background:linear-gradient(135deg,#ff6b00,#cc3300);">JD</div>
-          <div><div class="m-name">Jordan</div><div class="m-streak">🔥 9-day streak</div></div>
+          <div class="m-info"><div class="m-name">Jordan</div><div class="m-streak">🔥 9-day streak</div></div>
           <span class="m-badge bon">Checked in</span>
         </div>
         <div class="member-row">
-          <div class="m-av" style="background:linear-gradient(135deg,#cc8800,#ff8c00);">SM</div>
-          <div><div class="m-name">Sam</div><div class="m-streak">💀 Streak broken</div></div>
+          <div class="m-av" style="background:linear-gradient(135deg,#555,#333);">SM</div>
+          <div class="m-info"><div class="m-name">Sam</div><div class="m-streak">💀 Streak broken</div></div>
           <span class="m-badge boff">Skipped</span>
         </div>
         <div class="member-row">
           <div class="m-av" style="background:linear-gradient(135deg,#994400,#cc5500);">RL</div>
-          <div><div class="m-name">Riley</div><div class="m-streak">🔥 6-day streak</div></div>
+          <div class="m-info"><div class="m-name">Riley</div><div class="m-streak">🔥 6-day streak</div></div>
           <span class="m-badge bon">Checked in</span>
         </div>
       </div>
-      <div class="cd-panel">
-        <div class="cd-title">📋 Stakes — agreed before the week</div>
-        <p class="stakes-desc">Sam skipped. Sam owes the circle. The group voted at the start — it's locked in.</p>
-        <div class="stake-pill active" id="sp0"><span class="stake-emoji">🍺</span><span class="stake-text">Sam buys drinks on Friday</span></div>
-        <div class="stake-pill" id="sp1"><span class="stake-emoji">💸</span><span class="stake-text">Loser Venmos everyone $20</span></div>
-        <div class="stake-pill" id="sp2"><span class="stake-emoji">🎉</span><span class="stake-text">Loser throws a house party</span></div>
-        <div class="stake-pill" id="sp3"><span class="stake-emoji">🍕</span><span class="stake-text">Loser pays for pizza night</span></div>
+
+      <div class="cd-card">
+        <div class="cd-head">📋 Stakes — set before the week</div>
+        <p class="stakes-desc">Sam skipped. Sam owes the circle. The group voted at the start of the week — it's locked in and non-negotiable.</p>
+        <div class="stake-row active" id="sr0"><span class="stake-em">🍺</span><span class="stake-t">Sam buys drinks on Friday</span></div>
+        <div class="stake-row" id="sr1"><span class="stake-em">💸</span><span class="stake-t">Loser Venmos everyone $20</span></div>
+        <div class="stake-row" id="sr2"><span class="stake-em">🎉</span><span class="stake-t">Loser throws a house party</span></div>
+        <div class="stake-row" id="sr3"><span class="stake-em">🍕</span><span class="stake-t">Loser pays for pizza night</span></div>
       </div>
     </div>
   </div>
@@ -243,83 +402,53 @@ footer span{font-size:12px;color:var(--fgd);}
 
 <!-- STEPS -->
 <div class="steps-section">
-  <div class="steps-inner">
+  <div class="section-inner">
     <div class="sec-eye">How it works</div>
     <h2 class="sec-h">FOUR STEPS.<br>NO EXCUSES.</h2>
     <div class="steps-grid">
-      <div class="step"><div class="step-n">01</div><div class="step-icon">👥</div><div class="step-title">Build your circle</div><p class="step-desc">Invite your gym friends. Send them a code. Your circle is the group that holds each other accountable every single week.</p></div>
-      <div class="step"><div class="step-n">02</div><div class="step-icon">🎯</div><div class="step-title">Set the stakes</div><p class="step-desc">Before the week starts, your circle agrees on what the loser does — buys drinks, Venmos money, throws a party. Stakes are locked in and binding.</p></div>
-      <div class="step"><div class="step-n">03</div><div class="step-icon">📲</div><div class="step-title">Log your workouts</div><p class="step-desc">Hit the gym. Tap check in. Done in 4 seconds. Your circle sees it in real time. The streak stays alive.</p></div>
-      <div class="step"><div class="step-n">04</div><div class="step-icon">💀</div><div class="step-title">Losers pay up</div><p class="step-desc">Whoever breaks their streak pays the agreed consequence. No sympathy. This is what you signed up for. See you next week.</p></div>
+      <div class="step"><div class="step-n">01</div><div class="step-icon">👥</div><div class="step-title">Build your circle</div><p class="step-desc">Invite your gym friends with a code. Your circle is the group that holds each other accountable every week.</p></div>
+      <div class="step"><div class="step-n">02</div><div class="step-icon">🎯</div><div class="step-title">Set the stakes</div><p class="step-desc">Before the week starts, your circle votes on what the loser does — buys drinks, Venmos money, throws a party. Locked in.</p></div>
+      <div class="step"><div class="step-n">03</div><div class="step-icon">📲</div><div class="step-title">Log your workouts</div><p class="step-desc">Hit the gym. One tap to check in. Done in 4 seconds. Your circle sees it in real time.</p></div>
+      <div class="step"><div class="step-n">04</div><div class="step-icon">💀</div><div class="step-title">Losers pay up</div><p class="step-desc">Break your streak? You pay the agreed consequence. No sympathy. See you next week.</p></div>
     </div>
   </div>
 </div>
 
-<!-- STAKES BIG -->
-<div class="stakes-section">
-  <div class="sec-eye">The whole point</div>
-  <div class="stakes-big">
-    SKIPPING IS
-    <span class="hl">EASY.</span>
-    PAYING UP
-    <span class="hl">ISN'T.</span>
-  </div>
-  <p class="stakes-sub">Stakes make the habit real. When missing a workout costs you something — money, dignity, an entire house party — you go. Every time.</p>
-  <div class="stakes-grid">
-    <div class="sg-pill"><span>🍺</span> Loser buys rounds</div>
-    <div class="sg-pill"><span>💸</span> $20 Venmo to everyone</div>
-    <div class="sg-pill"><span>🎉</span> Host a house party</div>
-    <div class="sg-pill"><span>🍕</span> Pizza night on you</div>
-    <div class="sg-pill"><span>🧹</span> Clean the apartment</div>
-    <div class="sg-pill"><span>🏃</span> Extra cardio session</div>
-  </div>
-</div>
-
-<!-- FEAR -->
+<!-- FEAR + STAKES -->
 <div class="fear-section">
-  <div class="fear-big">
-    YOUR FRIENDS
-    <span class="hl">ARE WATCHING.</span>
-  </div>
-  <p class="fear-sub">Most fitness apps try to motivate you. NeverSkip uses something more powerful — the fear of letting your circle down and paying the price you agreed to at the start of the week.</p>
+  <div class="fear-big">SKIPPING IS<span class="hl">EASY.</span>EXPLAINING<span class="hl">ISN'T.</span></div>
+  <p class="fear-sub">Most fitness apps try to motivate you with streaks and notifications. NeverSkip uses something older and more powerful — social pressure and real consequences you agreed to.</p>
   <div style="display:flex;justify-content:center;">
-    <a class="btn-fire" href="https://apps.apple.com/app/neverskip/id6742452061" target="_blank">🔥 Form your circle. Download free.</a>
+    <a class="btn-fire" href="https://apps.apple.com/app/neverskip/id6742452061" target="_blank">🔥 Form your circle. It's free.</a>
   </div>
-</div>
-
-<!-- STREAK BAR -->
-<div class="streak-bar">
-  <div class="streak-label">30 days. Don't break it.</div>
-  <div class="streak-row" id="streakRow"></div>
-  <div class="streak-stats">
-    <div class="ss"><div class="ss-n" id="cnt-users">0</div><div class="ss-l">Active users</div></div>
-    <div class="ss"><div class="ss-n" id="cnt-circles">0</div><div class="ss-l">Circles formed</div></div>
-    <div class="ss"><div class="ss-n" id="cnt-skips">0</div><div class="ss-l">Skips prevented</div></div>
+  <div class="stakes-row">
+    <div class="sp"><span>🍺</span> Loser buys rounds</div>
+    <div class="sp"><span>💸</span> $20 Venmo to everyone</div>
+    <div class="sp"><span>🎉</span> Host a house party</div>
+    <div class="sp"><span>🍕</span> Pizza night on you</div>
+    <div class="sp"><span>🧹</span> Clean the apartment</div>
+    <div class="sp"><span>🏃</span> Extra cardio session</div>
   </div>
 </div>
 
 <!-- REVIEWS -->
-<div class="reviews-section">
-  <div class="reviews-inner">
+<div id="reviews" class="reviews-section">
+  <div class="section-inner">
     <div class="sec-eye">What people say</div>
     <h2 class="sec-h">REAL CIRCLES.<br>REAL STAKES.</h2>
     <div class="reviews-grid">
-      <div class="review">
-        <div class="rev-stars">★★★★★</div>
-        <p class="rev-text">"We set $20 Venmos as the stake. I haven't skipped in 11 weeks. The thought of paying my friends is enough to get me off the couch every single morning."</p>
-        <div class="rev-author">Alex M. — 94-day streak</div>
-      </div>
-      <div class="review">
-        <div class="rev-stars">★★★★★</div>
-        <p class="rev-text">"Sam skipped twice, bought us drinks both times. Sam also has the longest streak in our circle now. The shame-to-motivation pipeline is real."</p>
-        <div class="rev-author">Jordan K. — 61-day streak</div>
-      </div>
-      <div class="review">
-        <div class="rev-stars">★★★★★</div>
-        <p class="rev-text">"I tried every fitness app. This is the only one that works because it makes skipping socially and financially embarrassing. Best $0 I've ever spent."</p>
-        <div class="rev-author">Priya S. — 48-day streak</div>
-      </div>
+      <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"We set $20 Venmos as the stake. I haven't skipped in 11 weeks. The thought of paying my friends is enough to get me off the couch every single morning."</p><div class="rev-author">Alex M. — 94-day streak</div></div>
+      <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"Sam skipped twice, bought us drinks both times. Sam also has the longest streak in our circle now. The shame-to-motivation pipeline is real."</p><div class="rev-author">Jordan K. — 61-day streak</div></div>
+      <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"I tried every fitness app. This is the only one that works because it makes skipping socially and financially embarrassing. Best $0 I've ever spent."</p><div class="rev-author">Priya S. — 48-day streak</div></div>
     </div>
+  </div>
+</div>
+
+<!-- STREAK BAR -->
+<div class="streak-section">
+  <div class="streak-inner">
+    <div class="s-label">30 days. Don't break it.</div>
+    <div class="s-row" id="sRow"></div>
   </div>
 </div>
 
@@ -330,58 +459,36 @@ footer span{font-size:12px;color:var(--fgd);}
   <p class="fcta-sub">Build your circle. Set the stakes. Log your first workout. The habit forms itself from there.</p>
   <div class="cta-row">
     <a class="app-badge" href="https://apps.apple.com/app/neverskip/id6742452061" target="_blank">
-      <span class="badge-icon"></span>
-      <div class="badge-txt"><div class="badge-top">Download on the</div><div class="badge-name">App Store</div></div>
+      <span class="b-icon"></span>
+      <div class="b-txt"><div class="b-top">Download on the</div><div class="b-name">App Store</div></div>
     </a>
     <a class="btn-fire" href="https://apps.apple.com/app/neverskip/id6742452061" target="_blank">🔥 Download Free</a>
   </div>
 </div>
 
 <footer>
-  <div class="foot-left">
+  <div class="foot-brand">
     <img src="/logo.png" alt="NeverSkip">
-    <span class="foot-logo-text">NeverSkip</span>
+    <span class="foot-brand-text">NeverSkip</span>
   </div>
   <span>Build the habit. Keep the streak.</span>
   <span>© 2026 NeverSkip</span>
 </footer>
 
 <script>
+// Streak dots
 (function(){
-  var row = document.getElementById('streakRow');
-  for(var i=0;i<30;i++){
-    var d=document.createElement('div');
-    d.className='sday'+(i<24?(i===23?' on fire':' on'):'');
-    row.appendChild(d);
-  }
+  var r=document.getElementById('sRow');
+  for(var i=0;i<30;i++){var d=document.createElement('div');d.className='sd'+(i<24?(i===23?' on fire':' on'):'');r.appendChild(d);}
 })();
 
-function countUp(el,target,dur){
-  var start=0,step=target/(dur/16);
-  var t=setInterval(function(){
-    start=Math.min(start+step,target);
-    el.textContent=Math.floor(start).toLocaleString()+'+';
-    if(start>=target)clearInterval(t);
-  },16);
-}
-var counted=false;
-new IntersectionObserver(function(entries){
-  entries.forEach(function(e){
-    if(e.isIntersecting&&!counted){
-      counted=true;
-      countUp(document.getElementById('cnt-users'),4800,1800);
-      countUp(document.getElementById('cnt-circles'),1200,1600);
-      countUp(document.getElementById('cnt-skips'),91000,2200);
-    }
-  });
-},{threshold:.3}).observe(document.querySelector('.streak-stats'));
-
-var pills=[document.getElementById('sp0'),document.getElementById('sp1'),document.getElementById('sp2'),document.getElementById('sp3')];
-var ai=0;
+// Stakes cycling
+var stakes=[document.getElementById('sr0'),document.getElementById('sr1'),document.getElementById('sr2'),document.getElementById('sr3')];
+var si=0;
 setInterval(function(){
-  pills.forEach(function(p){p.classList.remove('active');});
-  ai=(ai+1)%pills.length;
-  pills[ai].classList.add('active');
+  stakes.forEach(function(s){s.classList.remove('active');});
+  si=(si+1)%stakes.length;
+  stakes[si].classList.add('active');
 },2000);
 </script>
 </body>
