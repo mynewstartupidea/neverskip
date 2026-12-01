@@ -213,15 +213,28 @@ footer span{font-size:12px;color:var(--fgd);}
 
 /* RESPONSIVE */
 @media(max-width:820px){
-  .hero{grid-template-columns:1fr;min-height:auto;padding-bottom:32px;}
+  .hero{grid-template-columns:1fr;min-height:auto;padding-top:calc(72px + env(safe-area-inset-top,0px));padding-bottom:40px;gap:0;}
   .hero-left{padding-right:0;}
-  .hero-right{min-height:420px;}
-  .n1,.n2,.n3{display:none;}
+  .hero-right{display:none;}
   .nav-links{display:none;}
   .circle-layout{grid-template-columns:1fr;}
   .stats-inner{flex-wrap:wrap;}
-  .stat-item{flex:1 1 45%;border-right:none;border-bottom:1px solid var(--bdr);padding:16px 20px;}
+  .stat-item{flex:1 1 45%;border-right:none;border-bottom:1px solid var(--bdr);padding:14px 16px;}
   .stat-item:nth-child(odd){border-right:1px solid var(--bdr);}
+  .stat-num{font-size:36px;}
+  .steps-grid{grid-template-columns:1fr;}
+  .reviews-grid{grid-template-columns:1fr;}
+  .fear-big{font-size:clamp(44px,13vw,80px);}
+  .stakes-row{gap:8px;}
+  .sp{font-size:12px;padding:9px 14px;}
+  .cta-row{flex-direction:column;align-items:center;}
+  .fcta-h{font-size:clamp(44px,13vw,80px);}
+  .hero-h{font-size:clamp(72px,20vw,120px);}
+  .sec-h{font-size:clamp(36px,11vw,60px);}
+  .hero-desc{font-size:14px;}
+  .circle-section,.steps-section,.reviews-section,.fear-section,.final-cta{padding-left:20px;padding-right:20px;padding-top:60px;padding-bottom:60px;}
+  .stats-bar{padding:0;}
+  .streak-section{padding:40px 20px;}
 }
 @media(prefers-reduced-motion:reduce){
   .blob,.phone-wrap,.n1,.n2,.n3,.sp,.sd.fire{animation:none;}
@@ -240,7 +253,7 @@ footer span{font-size:12px;color:var(--fgd);}
     <a href="#circle">How it works</a>
     <a href="#reviews">Reviews</a>
   </div>
-  <a class="nav-cta" href="https://apps.apple.com/app/neverskip/id6742452061" target="_blank">Download Free</a>
+  <a class="nav-cta" href="https://apps.apple.com/in/app/neverskip/id6798350837" target="_blank">Download Free</a>
 </nav>
 
 <!-- ===== HERO ===== -->
@@ -260,7 +273,7 @@ footer span{font-size:12px;color:var(--fgd);}
     <p class="hero-tag">Your circle is watching.<br>And they set the punishment.</p>
     <p class="hero-desc">Build a circle with your crew, agree on a consequence before the week starts, and let whoever loses their streak pay the price. No hiding. No excuses.</p>
     <div class="hero-btns">
-      <a class="btn-fire" href="https://apps.apple.com/app/neverskip/id6742452061" target="_blank">🔥 Download on App Store</a>
+      <a class="btn-fire" href="https://apps.apple.com/in/app/neverskip/id6798350837" target="_blank">🔥 Download on App Store</a>
       <a class="btn-ghost" href="#circle">See how it works</a>
     </div>
   </div>
@@ -419,7 +432,7 @@ footer span{font-size:12px;color:var(--fgd);}
   <div class="fear-big">SKIPPING IS<span class="hl">EASY.</span>EXPLAINING<span class="hl">ISN'T.</span></div>
   <p class="fear-sub">Most fitness apps try to motivate you with streaks and notifications. NeverSkip uses something older and more powerful — social pressure and real consequences you agreed to.</p>
   <div style="display:flex;justify-content:center;">
-    <a class="btn-fire" href="https://apps.apple.com/app/neverskip/id6742452061" target="_blank">🔥 Form your circle. It's free.</a>
+    <a class="btn-fire" href="https://apps.apple.com/in/app/neverskip/id6798350837" target="_blank">🔥 Form your circle. It's free.</a>
   </div>
   <div class="stakes-row">
     <div class="sp"><span>🍺</span> Loser buys rounds</div>
@@ -458,11 +471,11 @@ footer span{font-size:12px;color:var(--fgd);}
   <h2 class="fcta-h">YOUR STREAK<span class="stroke">STARTS</span>TODAY.</h2>
   <p class="fcta-sub">Build your circle. Set the stakes. Log your first workout. The habit forms itself from there.</p>
   <div class="cta-row">
-    <a class="app-badge" href="https://apps.apple.com/app/neverskip/id6742452061" target="_blank">
+    <a class="app-badge" href="https://apps.apple.com/in/app/neverskip/id6798350837" target="_blank">
       <span class="b-icon"></span>
       <div class="b-txt"><div class="b-top">Download on the</div><div class="b-name">App Store</div></div>
     </a>
-    <a class="btn-fire" href="https://apps.apple.com/app/neverskip/id6742452061" target="_blank">🔥 Download Free</a>
+    <a class="btn-fire" href="https://apps.apple.com/in/app/neverskip/id6798350837" target="_blank">🔥 Download Free</a>
   </div>
 </div>
 
