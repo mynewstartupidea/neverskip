@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NeverSkip — Build the Habit. Keep the Streak.</title>
+<meta name="description" content="The social accountability app that makes skipping the gym feel worse than actually going.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06060a;--bg2:#0c0c14;--surf:#111118;--surf2:#17171f;
+  --bdr:rgba(255,255,255,.07);--fg:#f0eef8;--fgm:rgba(240,238,248,.5);
+  --fgd:rgba(240,238,248,.22);
+  --r:#ff2d55;--o:#ff6b00;
+  --rg:rgba(255,45,85,.18);--og:rgba(255,107,0,.12);
+  --fd:'Barlow Condensed',sans-serif;--fb:'DM Sans',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);color:var(--fg);font-family:var(--fb);
+  overflow-x:hidden;line-height:1.6;
+}
+/* grain */
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:200px;opacity:.028;pointer-events:none;z-index:9999;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;align-items:center;
+  padding:0 max(28px,env(safe-area-inset-left,0px));
+  padding-top:env(safe-area-inset-top,0px);
+  height:calc(60px + env(safe-area-inset-top,0px));
+  background:rgba(6,6,10,.75);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--bdr);
+}
+.nav-logo{
+  font-family:var(--fd);font-weight:900;font-size:20px;
+  letter-spacing:.06em;text-transform:uppercase;
+  background:linear-gradient(90deg,var(--r),var(--o));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  text-decoration:none;
+}
+.nav-cta{
+  margin-left:auto;
+  background:var(--r);color:#fff;border:none;
+  padding:9px 20px;border-radius:6px;
+  font-size:12px;font-weight:600;letter-spacing:.03em;
+  text-decoration:none;cursor:pointer;
+  transition:opacity .2s;white-space:nowrap;
+}
+.nav-cta:hover{opacity:.82;}
+
+/* ===================== HERO ===================== */
+.hero{
+  min-height:100svh;position:relative;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:calc(80px + env(safe-area-inset-top,0px)) max(28px,env(safe-area-inset-left,0px)) 60px;
+  overflow:hidden;
+}
+/* animated gradient blobs */
+.blob{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;animation:drift 12s ease-in-out infinite alternate;}
+.blob-1{width:600px;height:600px;top:-150px;right:-100px;background:radial-gradient(circle,rgba(255,45,85,.22),transparent 70%);animation-delay:0s;}
+.blob-2{width:400px;height:400px;bottom:-80px;left:-80px;background:radial-gradient(circle,rgba(255,107,0,.16),transparent 70%);animation-delay:-5s;}
+@keyframes drift{
+  0%{transform:translate(0,0) scale(1);}
+  100%{transform:translate(30px,-40px) scale(1.08);}
+}
+
+.hero-eyebrow{
+  font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--r);font-weight:600;margin-bottom:20px;
+  opacity:0;animation:slideup .6s .1s ease forwards;
+}
+.hero-h{
+  font-family:var(--fd);font-weight:900;font-style:italic;
+  font-size:clamp(80px,16vw,200px);
+  line-height:.82;letter-spacing:-.01em;
+  text-transform:uppercase;
+  margin-bottom:0;
+  opacity:0;animation:slideup .7s .25s ease forwards;
+}
+.hero-h .line2{
+  -webkit-text-stroke:2px var(--r);color:transparent;
+  display:block;
+}
+.hero-sub{
+  font-family:var(--fd);font-weight:700;font-style:italic;
+  font-size:clamp(22px,3.8vw,42px);
+  color:var(--fgm);line-height:1.1;
+  margin-top:20px;max-width:680px;
+  opacity:0;animation:slideup .7s .42s ease forwards;
+}
+.hero-desc{
+  font-size:16px;color:var(--fgm);line-height:1.72;
+  max-width:460px;margin-top:20px;
+  opacity:0;animation:slideup .7s .56s ease forwards;
+}
+.hero-actions{
+  display:flex;gap:14px;flex-wrap:wrap;margin-top:36px;
+  opacity:0;animation:slideup .7s .7s ease forwards;
+}
+@keyframes slideup{
+  from{opacity:0;transform:translateY(28px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.btn-fire{
+  display:inline-flex;align-items:center;gap:10px;
+  background:linear-gradient(135deg,var(--r),var(--o));
+  color:#fff;border:none;padding:15px 30px;
+  border-radius:10px;font-size:14px;font-weight:700;
+  text-decoration:none;cursor:pointer;letter-spacing:.02em;
+  box-shadow:0 0 40px rgba(255,45,85,.3);
+  transition:transform .2s,box-shadow .2s;
+}
+.btn-fire:hover{transform:scale(1.04);box-shadow:0 0 60px rgba(255,45,85,.45);}
+.btn-outline{
+  display:inline-flex;align-items:center;gap:8px;
+  background:transparent;color:var(--fgm);
+  border:1px solid var(--bdr);padding:15px 24px;
+  border-radius:10px;font-size:14px;text-decoration:none;
+  transition:border-color .2s,color .2s;
+}
+.btn-outline:hover{border-color:rgba(255,255,255,.2);color:var(--fg);}
+
+/* scroll arrow */
+.scroll-arrow{
+  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--fgd);animation:bob 2s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(6px);}}
+
+/* ===================== STREAK SECTION ===================== */
+.streak-section{
+  background:var(--bg2);border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr);
+  padding:56px max(28px,env(safe-area-inset-left,0px));
+  overflow:hidden;position:relative;
+}
+.streak-label{
+  text-align:center;font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--r);font-weight:600;margin-bottom:28px;
+}
+.streak-row{
+  display:flex;justify-content:center;gap:5px;flex-wrap:wrap;max-width:800px;margin:0 auto;
+}
+.sday{
+  width:28px;height:28px;border-radius:5px;
+  background:var(--surf);border:1px solid var(--bdr);
+  transition:background .15s;cursor:default;
+  position:relative;
+}
+.sday.done{background:var(--r);border-color:transparent;box-shadow:0 0 10px rgba(255,45,85,.35);}
+.sday.done.fire{background:linear-gradient(135deg,var(--r),var(--o));animation:pulse-fire 1.6s ease-in-out infinite alternate;}
+@keyframes pulse-fire{from{box-shadow:0 0 10px rgba(255,45,85,.3);}to{box-shadow:0 0 22px rgba(255,107,0,.6);}}
+.streak-stat{
+  display:flex;justify-content:center;gap:60px;margin-top:32px;flex-wrap:wrap;
+}
+.ss-item{text-align:center;}
+.ss-num{
+  font-family:var(--fd);font-weight:900;font-size:52px;line-height:1;
+  background:linear-gradient(135deg,var(--r),var(--o));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.ss-lbl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--fgd);margin-top:4px;}
+
+/* ===================== HOW IT WORKS ===================== */
+.section{
+  padding:96px max(28px,env(safe-area-inset-left,0px));
+  max-width:1120px;margin:0 auto;
+}
+.sec-eye{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--r);font-weight:600;margin-bottom:10px;}
+.sec-h{
+  font-family:var(--fd);font-weight:900;font-style:italic;
+  font-size:clamp(44px,6vw,80px);line-height:.88;text-transform:uppercase;
+  margin-bottom:14px;text-wrap:balance;
+}
+.sec-sub{font-size:15px;color:var(--fgm);max-width:480px;line-height:1.72;margin-bottom:56px;}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+.step{
+  background:var(--surf);border:1px solid var(--bdr);
+  border-radius:16px;padding:30px;position:relative;overflow:hidden;
+  transition:border-color .3s,transform .3s;
+}
+.step:hover{border-color:rgba(255,45,85,.3);transform:translateY(-4px);}
+.step::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 20% 20%,var(--rg),transparent 60%);
+  opacity:0;transition:opacity .3s;
+}
+.step:hover::before{opacity:1;}
+.step-num{
+  font-family:var(--fd);font-weight:900;font-style:italic;
+  font-size:72px;line-height:1;color:rgba(255,45,85,.12);
+  position:absolute;top:12px;right:16px;
+}
+.step-icon{font-size:32px;margin-bottom:16px;position:relative;}
+.step-title{font-family:var(--fd);font-weight:700;font-size:22px;margin-bottom:8px;position:relative;}
+.step-desc{font-size:13px;color:var(--fgm);line-height:1.65;position:relative;}
+
+/* ===================== SOCIAL PROOF ===================== */
+.social-section{
+  background:var(--bg2);border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr);
+  padding:80px max(28px,env(safe-area-inset-left,0px));
+  position:relative;overflow:hidden;
+}
+.social-section::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--r),transparent);
+}
+.social-inner{max-width:1120px;margin:0 auto;}
+.reviews{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:16px;margin-top:48px;
+}
+.review{
+  background:var(--surf);border:1px solid var(--bdr);
+  border-radius:14px;padding:24px;
+}
+.rev-stars{color:var(--o);font-size:14px;margin-bottom:10px;letter-spacing:2px;}
+.rev-text{font-size:14px;color:var(--fgm);line-height:1.65;margin-bottom:14px;font-style:italic;}
+.rev-author{font-size:12px;color:var(--fgd);font-weight:600;letter-spacing:.04em;}
+
+/* ===================== FEAR SECTION ===================== */
+.fear-section{
+  padding:96px max(28px,env(safe-area-inset-left,0px));
+  max-width:900px;margin:0 auto;text-align:center;
+}
+.fear-big{
+  font-family:var(--fd);font-weight:900;font-style:italic;
+  font-size:clamp(52px,10vw,130px);line-height:.85;
+  text-transform:uppercase;margin-bottom:24px;
+}
+.fear-big .hl{
+  -webkit-text-stroke:2px var(--r);color:transparent;
+  display:block;
+}
+.fear-sub{font-size:17px;color:var(--fgm);line-height:1.72;max-width:520px;margin:0 auto 36px;}
+
+/* ===================== FEATURES ===================== */
+.features-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:14px;
+}
+.feat{
+  background:var(--surf);border:1px solid var(--bdr);
+  border-radius:12px;padding:24px;
+  transition:border-color .3s;
+}
+.feat:hover{border-color:rgba(255,45,85,.25);}
+.feat-icon{
+  width:40px;height:40px;border-radius:9px;
+  background:linear-gradient(135deg,rgba(255,45,85,.2),rgba(255,107,0,.1));
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;margin-bottom:14px;
+}
+.feat-title{font-weight:700;font-size:15px;margin-bottom:6px;}
+.feat-desc{font-size:13px;color:var(--fgm);line-height:1.6;}
+
+/* ===================== FINAL CTA ===================== */
+.final-cta{
+  background:var(--bg2);border-top:1px solid var(--bdr);
+  padding:100px max(28px,env(safe-area-inset-left,0px));
+  padding-bottom:max(100px,calc(60px + env(safe-area-inset-bottom,0px)));
+  text-align:center;position:relative;overflow:hidden;
+}
+.final-cta::before{
+  content:'';position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,45,85,.14),transparent 65%);
+  pointer-events:none;
+}
+.fcta-eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--r);font-weight:600;margin-bottom:16px;}
+.fcta-h{
+  font-family:var(--fd);font-weight:900;font-style:italic;
+  font-size:clamp(52px,9vw,120px);line-height:.85;
+  text-transform:uppercase;margin-bottom:20px;position:relative;
+}
+.fcta-sub{font-size:16px;color:var(--fgm);max-width:400px;margin:0 auto 36px;line-height:1.65;position:relative;}
+.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;}
+.app-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--surf);border:1px solid var(--bdr);
+  padding:12px 20px;border-radius:10px;text-decoration:none;
+  transition:border-color .2s,transform .2s;
+}
+.app-badge:hover{border-color:rgba(255,255,255,.2);transform:scale(1.03);}
+.badge-icon{font-size:24px;}
+.badge-txt{text-align:left;}
+.badge-top{font-size:10px;color:var(--fgd);letter-spacing:.08em;}
+.badge-name{font-size:14px;font-weight:700;color:var(--fg);}
+
+/* footer */
+footer{
+  border-top:1px solid var(--bdr);
+  padding:28px max(28px,env(safe-area-inset-left,0px));
+  padding-bottom:max(28px,env(safe-area-inset-bottom,0px));
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+}
+.foot-logo{
+  font-family:var(--fd);font-weight:900;font-size:17px;
+  letter-spacing:.08em;text-transform:uppercase;
+  background:linear-gradient(90deg,var(--r),var(--o));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+footer span{font-size:12px;color:var(--fgd);}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .streak-stat{gap:32px;}
+  .ss-num{font-size:40px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .blob,.scroll-arrow{animation:none;}
+  .hero-eyebrow,.hero-h,.hero-sub,.hero-desc,.hero-actions{animation:none;opacity:1;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">NeverSkip</a>
+  <a class="nav-cta" href="https://apps.apple.com/app/neverskip" target="_blank">Download App</a>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <div class="hero-eyebrow">Social Accountability · Habit Tracking · iOS</div>
+
+  <h1 class="hero-h">
+    NEVER
+    <span class="line2">SKIP.</span>
+  </h1>
+
+  <p class="hero-sub">Your crew will know if you do.</p>
+
+  <p class="hero-desc">NeverSkip makes skipping the gym feel worse than actually going. Build streaks, share them with your crew, and let social pressure do what willpower can't.</p>
+
+  <div class="hero-actions">
+    <a class="btn-fire" href="https://apps.apple.com/app/neverskip" target="_blank">
+      <span>🔥</span> Download on App Store
+    </a>
+    <a class="btn-outline" href="#how">See how it works</a>
+  </div>
+
+  <div class="scroll-arrow">
+    <span>scroll</span>
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M2 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+</section>
+
+<!-- ===== STREAK VISUAL ===== -->
+<div class="streak-section">
+  <div class="streak-label">Your 30-day streak — don't break it</div>
+  <div class="streak-row" id="streakRow"></div>
+  <div class="streak-stat">
+    <div class="ss-item"><div class="ss-num" id="cnt-users">0</div><div class="ss-lbl">Active users</div></div>
+    <div class="ss-item"><div class="ss-num" id="cnt-streaks">0</div><div class="ss-lbl">Total streaks built</div></div>
+    <div class="ss-item"><div class="ss-num" id="cnt-skips">0</div><div class="ss-lbl">Skips prevented</div></div>
+  </div>
+</div>
+
+<!-- ===== HOW IT WORKS ===== -->
+<div id="how">
+<div class="section">
+  <div class="sec-eye">The method</div>
+  <h2 class="sec-h">BUILT TO<br>MAKE YOU GO.</h2>
+  <p class="sec-sub">Three steps. No excuses left.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-icon">📲</div>
+      <div class="step-title">Log the workout</div>
+      <p class="step-desc">Hit the gym. Open NeverSkip. Mark it done. Takes 4 seconds. The streak stays alive.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-icon">👥</div>
+      <div class="step-title">Your crew sees it</div>
+      <p class="step-desc">Everyone in your circle sees who showed up and who didn't. In real time. Every single day.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-icon">🔥</div>
+      <div class="step-title">The streak keeps you</div>
+      <p class="step-desc">Once you've got a streak going, breaking it feels physically painful. That's the whole point.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-icon">📣</div>
+      <div class="step-title">Get called out</div>
+      <p class="step-desc">Skip a day? Your crew gets notified. The shame is real. So is the accountability.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ===== FEAR SECTION ===== -->
+<div class="fear-section">
+  <div class="fear-big">
+    SKIPPING IS
+    <span class="hl">EASY.</span>
+    EXPLAINING
+    <span class="hl">ISN'T.</span>
+  </div>
+  <p class="fear-sub">Most apps track your workouts. NeverSkip makes sure your friends track them for you. That's the difference between a suggestion and a commitment.</p>
+  <div class="hero-actions" style="justify-content:center;">
+    <a class="btn-fire" href="https://apps.apple.com/app/neverskip" target="_blank">
+      <span>🔥</span> Stop skipping. Start now.
+    </a>
+  </div>
+</div>
+
+<!-- ===== FEATURES ===== -->
+<div class="section" style="padding-top:0;">
+  <div class="sec-eye">Features</div>
+  <h2 class="sec-h">EVERYTHING<br>YOU NEED.</h2>
+  <p class="sec-sub">Simple enough to open every day. Powerful enough to actually change the habit.</p>
+  <div class="features-grid">
+    <div class="feat"><div class="feat-icon">🔥</div><div class="feat-title">Daily Streak Tracking</div><p class="feat-desc">Consecutive days logged in one satisfying streak counter. Break it and feel it.</p></div>
+    <div class="feat"><div class="feat-icon">👥</div><div class="feat-title">Social Feed</div><p class="feat-desc">A live feed of your crew's workouts. Motivation and shame in one place.</p></div>
+    <div class="feat"><div class="feat-icon">📣</div><div class="feat-title">Skip Notifications</div><p class="feat-desc">Miss a day? Your group gets an automatic nudge. No hiding.</p></div>
+    <div class="feat"><div class="feat-icon">🏆</div><div class="feat-title">Weekly Leaderboard</div><p class="feat-desc">Who worked out the most this week? Find out. Use it as fuel.</p></div>
+    <div class="feat"><div class="feat-icon">⚡</div><div class="feat-title">Instant Logging</div><p class="feat-desc">One tap to log. No workout details required. Just presence.</p></div>
+    <div class="feat"><div class="feat-icon">🎯</div><div class="feat-title">Custom Goals</div><p class="feat-desc">3 days a week? 5 days? Set your own target and track it publicly.</p></div>
+  </div>
+</div>
+
+<!-- ===== REVIEWS ===== -->
+<div class="social-section">
+  <div class="social-inner">
+    <div class="sec-eye" style="text-align:center;">What they said</div>
+    <h2 class="sec-h" style="text-align:center;margin-bottom:0;">REAL PEOPLE.<br>REAL STREAKS.</h2>
+    <div class="reviews">
+      <div class="review">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">"I've been going to the gym 5 days a week for 3 months. That has never happened in my life. My friends not letting me hear the end of it if I skip does more than any trainer."</p>
+        <div class="rev-author">Alex M. — 94-day streak</div>
+      </div>
+      <div class="review">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">"Deleted every other fitness app. This is the only one that actually works because it uses your social life as the accountability system."</p>
+        <div class="rev-author">Jordan K. — 61-day streak</div>
+      </div>
+      <div class="review">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">"My whole friend group uses it now. We have a group chat just to trash-talk each other about skipping. Best gym motivation I've ever had."</p>
+        <div class="rev-author">Priya S. — 48-day streak</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FINAL CTA ===== -->
+<div class="final-cta">
+  <div class="fcta-eyebrow">Free to download</div>
+  <h2 class="fcta-h">YOUR STREAK<br>STARTS<br>TODAY.</h2>
+  <p class="fcta-sub">Zero excuses. Download NeverSkip, add your crew, and log your first workout right now.</p>
+  <div class="cta-row">
+    <a class="app-badge" href="https://apps.apple.com/app/neverskip" target="_blank">
+      <span class="badge-icon"></span>
+      <div class="badge-txt">
+        <div class="badge-top">Download on the</div>
+        <div class="badge-name">App Store</div>
+      </div>
+    </a>
+    <a class="btn-fire" href="https://apps.apple.com/app/neverskip" target="_blank">
+      <span>🔥</span> Download Free
+    </a>
+  </div>
+</div>
+
+<footer>
+  <span class="foot-logo">NeverSkip</span>
+  <span>Build the habit. Keep the streak.</span>
+  <span>© 2026</span>
+</footer>
+
+<script>
+// build streak dots
+(function(){
+  var row = document.getElementById('streakRow');
+  var total = 30, done = 24;
+  for(var i=0;i<total;i++){
+    var d = document.createElement('div');
+    d.className = 'sday' + (i < done ? (i === done-1 ? ' done fire' : ' done') : '');
+    row.appendChild(d);
+  }
+})();
+
+// count-up animation
+function countUp(el, target, suffix, duration){
+  var start = 0, step = target / (duration / 16);
+  var timer = setInterval(function(){
+    start = Math.min(start + step, target);
+    el.textContent = Math.floor(start).toLocaleString() + (suffix||'');
+    if(start >= target) clearInterval(timer);
+  }, 16);
+}
+
+var observed = false;
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting && !observed){
+      observed = true;
+      countUp(document.getElementById('cnt-users'), 4800, '+', 1800);
+      countUp(document.getElementById('cnt-streaks'), 32000, '+', 2000);
+      countUp(document.getElementById('cnt-skips'), 91000, '+', 2200);
+    }
+  });
+}, {threshold:.3});
+
+var target = document.querySelector('.streak-stat');
+if(target) io.observe(target);
+</script>
+</body>
+</html>
